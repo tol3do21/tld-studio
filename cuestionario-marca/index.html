@@ -1,0 +1,2981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banco de Preguntas de Marca — TLD · Studio × True Exp</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Diagnóstico de marca (Módulo A) — Cuestionario estratégico de TLD · Studio × True Exp.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --white:      #FAFAF8;
+      --pure:       #FFFFFF;
+      --black:      #0C0C0B;
+      --surface:    #F3F1EE;
+      --border:     #E2DED8;
+      --border-dk:  #C9C4BC;
+      --muted:      #9C9891;
+      --text:       #2A2926;
+      --text-light: #6B6863;
+      --amber:      #C8893A;
+      --amber-soft: rgba(200, 137, 58, 0.10);
+      --amber-dk:   #B2772D;
+      --serif:      'DM Serif Display', Georgia, serif;
+      --sans:       'DM Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(250, 250, 248, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.95rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .tld-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      line-height: 1;
+    }
+    .logo-tld {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      color: var(--black);
+    }
+    .logo-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--amber);
+      border-radius: 50%;
+      margin: 0 7px;
+      flex-shrink: 0;
+    }
+    .logo-sub {
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .lockup-x {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 400;
+      user-select: none;
+    }
+
+    .partner-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      padding: 0.2rem 0;
+      transition: opacity 0.2s;
+    }
+    .partner-link:hover { opacity: 0.75; }
+    .partner-logo {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .save-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+    .save-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+      padding: 0.4rem 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.18s, color 0.18s;
+      white-space: nowrap;
+    }
+    .mode-btn.active {
+      background: var(--black);
+      color: var(--white);
+    }
+    .mode-btn svg { color: var(--amber); flex-shrink: 0; }
+
+    .progress-chip {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--black);
+      min-width: 78px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 2px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--amber);
+      transition: width 0.35s ease;
+    }
+
+    /* ── HERO STRIP ── */
+    .intro-band {
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+    }
+    .intro-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 3rem 2.5rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 3rem;
+      align-items: end;
+    }
+    .eyebrow {
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--amber);
+    }
+    .intro-title {
+      font-family: var(--serif);
+      font-size: clamp(2.15rem, 3.6vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.08;
+      color: var(--black);
+    }
+    .intro-title em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .intro-meta {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.25rem 1.4rem;
+      font-size: 0.82rem;
+      color: var(--text-light);
+      line-height: 1.65;
+    }
+    .intro-meta strong { color: var(--black); font-weight: 600; }
+    .intro-legend {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--text);
+    }
+    .intro-legend svg { color: var(--amber); flex-shrink: 0; }
+
+    /* ── MOBILE STEPPER ── */
+    .mobile-stepper {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      position: sticky;
+      top: 63px;
+      z-index: 150;
+    }
+    .mobile-pills {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .mobile-pills::-webkit-scrollbar { display: none; }
+    .mobile-pill {
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text-light);
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.42rem 0.75rem;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .mobile-pill.active {
+      background: var(--black);
+      border-color: var(--black);
+      color: var(--white);
+    }
+    .mobile-pill.complete:not(.active) {
+      border-color: var(--amber);
+      color: var(--black);
+    }
+
+    /* ── WORKSPACE LAYOUT ── */
+    .workspace {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2.5rem 2.5rem 5rem;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: sticky;
+      top: 5.25rem;
+    }
+    .sidebar-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+    .nav-blocks {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+    .nav-block-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      border-left: 2px solid transparent;
+      padding: 0.72rem 0.75rem;
+      display: grid;
+      grid-template-columns: 26px 1fr auto;
+      align-items: center;
+      gap: 0.55rem;
+      text-align: left;
+      font-family: var(--sans);
+      cursor: pointer;
+      transition: background 0.16s, border-left-color 0.16s;
+    }
+    .nav-block-btn:hover { background: var(--surface); }
+    .nav-block-btn.active {
+      background: var(--surface);
+      border-left-color: var(--amber);
+    }
+    .nb-num {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .nav-block-btn.active .nb-num { color: var(--amber); }
+    .nb-title {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .nav-block-btn.active .nb-title { font-weight: 600; color: var(--black); }
+    .nb-count {
+      font-size: 0.66rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0.12rem 0.42rem;
+      border: 1px solid var(--border);
+      background: var(--white);
+      white-space: nowrap;
+    }
+    .nb-count.done {
+      border-color: var(--amber);
+      color: var(--amber-dk);
+      background: var(--amber-soft);
+    }
+
+    .sidebar-actions {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .btn-ghost-sm {
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 0.58rem 0.85rem;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-light);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: border-color 0.18s, color 0.18s;
+    }
+    .btn-ghost-sm:hover {
+      border-color: var(--black);
+      color: var(--black);
+    }
+
+    /* ── MAIN BLOCK PANEL ── */
+    .block-panel { min-width: 0; }
+
+    .block-header {
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .block-kicker {
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.45rem;
+    }
+    .block-title {
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+      font-weight: 400;
+      color: var(--black);
+      line-height: 1.15;
+    }
+    .block-desc {
+      margin-top: 0.5rem;
+      font-size: 0.86rem;
+      color: var(--text-light);
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* ── QUESTION CARD ── */
+    .q-card {
+      background: var(--pure);
+      border: 1px solid var(--border);
+      padding: 1.65rem 1.75rem;
+      transition: border-color 0.2s;
+    }
+    .q-card:focus-within { border-color: var(--border-dk); }
+
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.7rem;
+      flex-wrap: wrap;
+    }
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .q-code {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .q-badge-star {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber-dk);
+      background: var(--amber-soft);
+      border: 1px solid rgba(200, 137, 58, 0.28);
+      padding: 0.16rem 0.55rem;
+    }
+    .q-limit-badge {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.16rem 0.55rem;
+    }
+    .q-limit-badge.full {
+      border-color: var(--amber);
+      color: var(--amber-dk);
+      background: var(--amber-soft);
+    }
+
+    .q-prompt {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--black);
+      line-height: 1.45;
+      margin-bottom: 0.35rem;
+    }
+    .q-helper {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+      line-height: 1.55;
+    }
+
+    /* ── INPUTS ── */
+    .field-block { margin-top: 0.9rem; }
+    .field-label {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .f-input, .f-textarea {
+      width: 100%;
+      font-family: var(--sans);
+      font-size: 0.94rem;
+      font-weight: 400;
+      color: var(--black);
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 0.72rem 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      border-radius: 0;
+    }
+    .f-input:focus, .f-textarea:focus {
+      border-color: var(--black);
+      background: var(--pure);
+    }
+    .f-input::placeholder, .f-textarea::placeholder {
+      color: var(--muted);
+      font-weight: 300;
+    }
+    .f-textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    /* ── OPTIONS GRID (PILLS) ── */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .opt-pill {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.68rem 0.85rem;
+      border: 1px solid var(--border);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 0.84rem;
+      color: var(--text);
+      line-height: 1.3;
+      transition: border-color 0.16s, background 0.16s;
+      user-select: none;
+    }
+    .opt-pill:hover {
+      border-color: var(--border-dk);
+      background: var(--surface);
+    }
+    .opt-pill.selected {
+      border-color: var(--black);
+      background: var(--surface);
+      color: var(--black);
+      font-weight: 500;
+    }
+    .opt-pill input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+    .opt-indicator {
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid var(--border-dk);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--pure);
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .opt-pill.radio .opt-indicator { border-radius: 50%; }
+    .opt-pill.selected .opt-indicator {
+      border-color: var(--amber);
+      background: var(--amber);
+      color: var(--pure);
+    }
+
+    .limit-notice {
+      margin-top: 0.55rem;
+      font-size: 0.76rem;
+      color: var(--amber-dk);
+      display: none;
+    }
+    .limit-notice.visible { display: block; }
+
+    .inline-other {
+      margin-top: 0.65rem;
+      display: none;
+    }
+    .inline-other.visible { display: block; }
+
+    /* ── SUBGROUPS (5.4 & 7.5) ── */
+    .subgroups-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+    .subgroups-grid.cols-1 { grid-template-columns: 1fr; }
+    .subgroup-box {
+      border: 1px solid var(--border);
+      background: var(--white);
+      padding: 0.95rem 1rem;
+    }
+    .subgroup-title {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+    .subgroup-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .subgroup-options .opt-pill {
+      padding: 0.48rem 0.72rem;
+      font-size: 0.8rem;
+    }
+
+    /* ── TWO-COL OPEN (5.5 & 6.3) ── */
+    .two-col-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    /* ── SENTENCE BUILDER (3.5) ── */
+    .sentence-builder {
+      margin-top: 0.85rem;
+      border: 1px solid var(--border);
+      background: var(--white);
+      padding: 1.15rem 1.2rem;
+    }
+    .sentence-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    .sentence-preview {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      background: var(--black);
+      color: rgba(250, 250, 248, 0.85);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .sentence-preview strong { color: var(--amber); font-weight: 500; }
+    .sentence-preview .placeholder-word { color: rgba(250, 250, 248, 0.4); font-style: italic; }
+
+    /* ── EXAMPLES BOX ── */
+    .examples-box {
+      margin-top: 1rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--surface);
+      border-left: 2px solid var(--amber);
+      font-size: 0.78rem;
+      color: var(--text-light);
+      line-height: 1.55;
+    }
+    .examples-label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    /* ── EMPTY ESSENTIAL NOTICE ── */
+    .essential-empty-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+    }
+    .essential-empty-card p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+
+    /* ── BLOCK FOOTER NAV ── */
+    .block-nav {
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: var(--black);
+      color: var(--white);
+      border: 1px solid var(--black);
+      padding: 0.85rem 1.65rem;
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background: transparent;
+      color: var(--black);
+      border: 1px solid var(--border-dk);
+      padding: 0.82rem 1.4rem;
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+    .btn-secondary:hover {
+      border-color: var(--black);
+      background: var(--surface);
+    }
+
+    /* ── SUMMARY / SUBMIT VIEW ── */
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+    .summary-stat {
+      background: var(--pure);
+      padding: 1.25rem 1.35rem;
+    }
+    .summary-stat-val {
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: var(--black);
+      line-height: 1.1;
+    }
+    .summary-stat-val.amber { color: var(--amber); }
+    .summary-stat-lbl {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .summary-card {
+      background: var(--pure);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .summary-card h3 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 0.45rem;
+    }
+    .summary-card p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 1.15rem;
+    }
+
+    .missing-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .missing-chip {
+      border: 1px solid rgba(200, 137, 58, 0.4);
+      background: var(--amber-soft);
+      color: var(--amber-dk);
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.28rem 0.6rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .missing-chip:hover { background: rgba(200, 137, 58, 0.2); }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+
+    .feedback-banner {
+      display: none;
+      margin-top: 1.15rem;
+      padding: 1rem 1.2rem;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      border-left: 3px solid var(--amber);
+      background: var(--surface);
+      color: var(--black);
+    }
+    .feedback-banner.visible { display: block; }
+    .feedback-banner.error {
+      border-left-color: #9e3b2b;
+      background: #faf1ef;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--white);
+      padding: 2rem 2.5rem;
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .footer-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      font-size: 0.74rem;
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.18s;
+    }
+    .footer-links a:hover { color: var(--black); }
+
+    /* ── PRINT DOCUMENT (HIDDEN ON SCREEN) ── */
+    #printDocument { display: none; }
+
+    @media print {
+      body { background: #fff; color: #0C0C0B; }
+      #appShell { display: none !important; }
+      #printDocument {
+        display: block !important;
+        padding: 8mm 10mm;
+        font-family: var(--sans);
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+      .print-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 10pt;
+        border-bottom: 1.5pt solid #0C0C0B;
+        margin-bottom: 14pt;
+      }
+      .print-brands {
+        display: flex;
+        align-items: center;
+        gap: 10pt;
+      }
+      .print-meta {
+        text-align: right;
+        font-size: 8.5pt;
+        color: #6B6863;
+      }
+      .print-title {
+        font-family: var(--serif);
+        font-size: 20pt;
+        color: #0C0C0B;
+        margin-bottom: 4pt;
+      }
+      .print-subtitle {
+        font-size: 9.5pt;
+        color: #6B6863;
+        margin-bottom: 16pt;
+      }
+      .print-block {
+        margin-bottom: 16pt;
+        break-inside: avoid-page;
+      }
+      .print-block-title {
+        font-family: var(--serif);
+        font-size: 13pt;
+        color: #0C0C0B;
+        padding-bottom: 4pt;
+        border-bottom: 0.75pt solid #E2DED8;
+        margin-bottom: 8pt;
+      }
+      .print-qa {
+        margin-bottom: 8pt;
+        break-inside: avoid;
+      }
+      .print-q {
+        font-size: 9pt;
+        font-weight: 600;
+        color: #2A2926;
+      }
+      .print-a {
+        font-size: 9.5pt;
+        color: #0C0C0B;
+        white-space: pre-wrap;
+        padding-left: 8pt;
+        border-left: 1.5pt solid #C8893A;
+        margin-top: 2pt;
+      }
+      .print-a.empty {
+        color: #9C9891;
+        border-left-color: #E2DED8;
+        font-style: italic;
+      }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 980px) {
+      .topbar-inner { padding: 0.85rem 1.25rem; }
+      .intro-inner { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem 1.25rem 1.75rem; }
+      .workspace { grid-template-columns: 1fr; padding: 1.5rem 1.25rem 4rem; gap: 1.5rem; }
+      .sidebar { display: none; }
+      .mobile-stepper { display: block; }
+    }
+    @media (max-width: 640px) {
+      .topbar { position: static; }
+      .topbar-inner { flex-direction: column; align-items: stretch; gap: 0.7rem; padding: 0.85rem 1rem; }
+      .brand-lockup { flex-wrap: nowrap; gap: 0.6rem; }
+      .logo-tld { font-size: 0.96rem; }
+      .logo-sub { font-size: 0.9rem; }
+      .logo-dot { margin: 0 5px; }
+      .partner-logo { height: 20px; }
+      .topbar-controls { width: 100%; justify-content: space-between; gap: 0.6rem; }
+      .save-status { display: none; }
+      .progress-chip { min-width: auto; font-size: 0.7rem; }
+      .mobile-stepper { top: 0; }
+      .q-card { padding: 1.25rem 1.1rem; }
+      .options-grid { grid-template-columns: 1fr; }
+      .subgroups-grid { grid-template-columns: 1fr; }
+      .two-col-fields { grid-template-columns: 1fr; }
+      .sentence-grid { grid-template-columns: 1fr; }
+      .summary-stats { grid-template-columns: 1fr; }
+      .f-input, .f-textarea { font-size: 16px; }
+      .block-nav { flex-direction: column-reverse; align-items: stretch; }
+      .actions-row { flex-direction: column; align-items: stretch; }
+      .site-footer { padding: 1.75rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="appShell">
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <a href="../" class="tld-logo" title="Volver a TLD · Studio">
+          <span class="logo-tld">TLD</span>
+          <span class="logo-dot" aria-hidden="true"></span>
+          <span class="logo-sub">Studio</span>
+        </a>
+        <span class="lockup-x" aria-hidden="true">×</span>
+        <a href="https://www.instagram.com/true.exp/" target="_blank" rel="noopener" class="partner-link" aria-label="True Exp en Instagram">
+          <img src="../img/true-exp-logo.svg" alt="True Exp" class="partner-logo">
+        </a>
+      </div>
+
+      <div class="topbar-controls">
+        <span class="save-status" id="saveStatus" aria-live="polite">
+          <span class="save-dot"></span>
+          <span>Autoguardado activo</span>
+        </span>
+
+        <div class="mode-switch" role="group" aria-label="Filtro de preguntas">
+          <button type="button" class="mode-btn active" id="btnModeAll" data-mode="all">Completo (52)</button>
+          <button type="button" class="mode-btn" id="btnModeEss" data-mode="essential">
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.06 4.18 4.61.67-3.34 3.25.79 4.59L8 11.72l-4.12 2.17.79-4.59L1.33 6.05l4.61-.67L8 1.2z"/></svg>
+            <span>Esenciales (<span id="essentialTotalLabel">27</span>)</span>
+          </button>
+        </div>
+
+        <span class="progress-chip" id="progressText">0 / 52 · 0%</span>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <!-- Editorial Hero Header -->
+  <section class="intro-band">
+    <div class="intro-inner">
+      <div>
+        <div class="eyebrow">Diagnóstico de marca · Módulo A</div>
+        <h1 class="intro-title">Banco de preguntas<br>de <em>marca.</em></h1>
+      </div>
+      <div class="intro-meta">
+        <strong>Tómate tu tiempo.</strong> Tus respuestas nos permiten definir estrategia, tono, mensajes y dirección visual con claridad. Tu progreso se guarda automáticamente en este navegador para que puedas avanzar por bloques sin perder nada.
+        <div class="intro-legend">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.06 4.18 4.61.67-3.34 3.25.79 4.59L8 11.72l-4.12 2.17.79-4.59L1.33 6.05l4.61-.67L8 1.2z"/></svg>
+          <span>Las preguntas marcadas con estrella son las esenciales para iniciar.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile Stepper -->
+  <div class="mobile-stepper">
+    <div class="mobile-pills" id="mobilePills"></div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <aside class="sidebar" aria-label="Navegación por bloques">
+      <div class="sidebar-label">Módulo A · 10 Bloques</div>
+      <ul class="nav-blocks" id="sidebarNav"></ul>
+      <div class="sidebar-actions">
+        <button type="button" class="btn-ghost-sm" id="btnPrintSidebar">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 5V2h8v3M4 11H2V6h12v5h-2M4 9h8v5H4V9z"/></svg>
+          Guardar / Imprimir PDF
+        </button>
+        <button type="button" class="btn-ghost-sm" id="btnResetDraft">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2.5v2.6h2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Reiniciar borrador
+        </button>
+      </div>
+    </aside>
+
+    <section class="block-panel" id="blockPanel" aria-live="polite"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="brand-lockup">
+        <a href="../" class="tld-logo">
+          <span class="logo-tld">TLD</span>
+          <span class="logo-dot" aria-hidden="true"></span>
+          <span class="logo-sub">Studio</span>
+        </a>
+        <span class="lockup-x" aria-hidden="true">×</span>
+        <a href="https://www.instagram.com/true.exp/" target="_blank" rel="noopener" class="partner-link">
+          <img src="../img/true-exp-logo.svg" alt="True Exp" style="height:20px;width:auto;">
+        </a>
+      </div>
+      <span class="footer-note">Diagnóstico estratégico de marca · Sucre, Bolivia</span>
+      <ul class="footer-links">
+        <li><a href="../">Sitio TLD · Studio</a></li>
+        <li><a href="https://www.instagram.com/true.exp/" target="_blank" rel="noopener">Instagram True Exp</a></li>
+        <li><a href="https://www.instagram.com/tldstudio.bo/" target="_blank" rel="noopener">Instagram TLD · Studio</a></li>
+        <li><a href="https://wa.me/59170317749" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+    </div>
+  </footer>
+</div>
+
+<!-- Dedicated Printable A4 View -->
+<div id="printDocument" aria-hidden="true"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'tld_trueexp_brand_form_v1';
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mnjrdyel';
+  const WHATSAPP_NUMBER = '59170317749';
+  // Opcional: pega aquí la URL de un Google Apps Script si deseas respaldo directo en Google Sheets
+  const SHEETS_WEBHOOK_URL = '';
+
+  const STAR_SVG = '<svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.06 4.18 4.61.67-3.34 3.25.79 4.59L8 11.72l-4.12 2.17.79-4.59L1.33 6.05l4.61-.67L8 1.2z"/></svg>';
+  const CHECK_SVG = '<svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l2.8 2.8L10 3"/></svg>';
+  const ARROW_R = '<svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ARROW_L = '<svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M12 7H2M6 3L2 7l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  const BLOCKS = [
+    {
+      id: 1,
+      shortTitle: 'Datos básicos',
+      title: 'Datos básicos y contacto',
+      desc: 'Nombre de la marca, categoría, ubicación operativa y canales públicos actuales.',
+      questions: [
+        {
+          id: '1.1',
+          essential: true,
+          prompt: '¿Cuál es el nombre de tu marca (o tu nombre, si es marca personal) y de qué tipo es?',
+          helper: 'Selecciona solo una opción e indica el nombre de tu marca.',
+          type: 'brandIdentity',
+          options: ['Producto', 'Servicio', 'Marca personal', 'Mixta'],
+          mixtaTrigger: 'Mixta',
+          brandPlaceholder: 'Nombre de tu marca o persona',
+          mixtaPlaceholder: 'Indica qué combina (ej. producto + servicio)',
+          examples: '“Box Alfa, servicio”; “Suplementos Beta, producto”; “Laura Gómez, nutricionista deportiva, marca personal”.'
+        },
+        {
+          id: '1.2',
+          essential: false,
+          prompt: '¿Dónde operas y cómo llegas a tus clientes?',
+          helper: 'Puedes marcar varias opciones e indicar la ciudad o zona.',
+          type: 'multiWithText',
+          options: ['Presencial en un local', 'A domicilio', 'Online', 'Envíos a otras ciudades', 'Eventos', 'Otro'],
+          otherOption: 'Otro',
+          otherPlaceholder: 'Especifica otro formato de operación...',
+          textLabel: 'Ciudad o zona donde operas',
+          textPlaceholder: 'Ej. Sucre, zona centro / Envíos a toda Bolivia...',
+          multiline: false,
+          examples: '“Presencial en Sucre, zona centro”; “Online, con envíos a toda Bolivia”; “Presencial en Cobija y asesorías online a otras ciudades”.'
+        },
+        {
+          id: '1.3',
+          essential: false,
+          prompt: '¿Qué datos de contacto y qué perfiles actuales podemos publicar?',
+          helper: 'Incluye WhatsApp, horarios, dirección, enlaces, usuarios de redes y enlace de Google Maps.',
+          type: 'textarea',
+          placeholder: 'Escribe aquí los datos y enlaces que podemos hacer públicos...',
+          examples: 'WhatsApp, horarios, dirección, enlaces y usuarios de redes sociales y de Google Maps.'
+        }
+      ]
+    },
+    {
+      id: 2,
+      shortTitle: 'Esencia y propósito',
+      title: 'Esencia y propósito',
+      desc: 'Qué es exactamente tu marca, por qué existe, su momento actual, valores y convicciones.',
+      questions: [
+        {
+          id: '2.1',
+          essential: true,
+          prompt: '¿Qué es exactamente tu marca?',
+          helper: 'Sé específico y describe con detalle.',
+          type: 'textarea',
+          placeholder: 'Describe exactamente qué haces, cómo y para quién...',
+          examples: '“Un box de CrossFit con clases guiadas por coaches certificados”; “Una marca de suplementos deportivos con etiquetas claras, vendida online”; “Soy entrenador personal y diseño planes para deportistas amateurs”.'
+        },
+        {
+          id: '2.2',
+          essential: true,
+          prompt: '¿Para qué existe tu marca, más allá de ganar dinero?',
+          helper: 'Piensa en el propósito real detrás de lo que construyes.',
+          type: 'textarea',
+          placeholder: 'Explica el propósito que mueve tu marca...',
+          examples: '“Para que nadie se sienta fuera de lugar al empezar a entrenar”; “Para que quien compra suplementos sepa exactamente qué consume”; “Para que los deportistas amateurs compitan con un plan realista”.'
+        },
+        {
+          id: '2.3',
+          essential: false,
+          prompt: '¿En qué etapa está tu marca hoy y cómo empezó?',
+          helper: 'Selecciona una etapa y comparte una historia breve del inicio.',
+          type: 'singleWithText',
+          options: ['Recién empezando', 'Funciona, pero está desordenada', 'Estable y quiero crecer', 'Quiero reinventarla'],
+          textLabel: 'Historia breve de cómo empezó',
+          textPlaceholder: 'Cuéntanos brevemente cómo nació...',
+          multiline: true,
+          examples: '“Empecé hace tres años en un garaje y hoy tenemos 80 socios”; “Nació de mi frustración con productos sin información clara”; “Empecé entrenando a amigos y hoy atiendo a 15 clientes”.'
+        },
+        {
+          id: '2.4',
+          essential: false,
+          prompt: '¿Dónde quieres que esté tu marca dentro de 3 años?',
+          helper: 'Visualiza el alcance, posicionamiento y escala deseada.',
+          type: 'textarea',
+          placeholder: 'Describe dónde te proyectas en 3 años...',
+          examples: '“Ser la referencia de entrenamiento funcional de la ciudad”; “Estar en tiendas de tres ciudades del país”; “Vivir de mi marca personal con una comunidad fiel”.'
+        },
+        {
+          id: '2.5',
+          essential: false,
+          prompt: '¿Qué valores no negociarías, aunque te costaran ventas?',
+          helper: 'Selecciona hasta 5 opciones (o agrega otro) y explica cómo se ve uno de ellos en la práctica.',
+          type: 'multiWithText',
+          maxSelect: 5,
+          options: ['Honestidad', 'Disciplina', 'Comunidad', 'Respeto', 'Excelencia', 'Innovación', 'Cercanía', 'Constancia', 'Otro'],
+          otherOption: 'Otro',
+          otherPlaceholder: '¿Cuál otro valor no negociarías?',
+          textLabel: 'Cómo se ve uno de ellos en la práctica',
+          textPlaceholder: 'Da un ejemplo concreto de cómo aplican ese valor...',
+          multiline: true,
+          examples: '“Honestidad: no vendemos planes que sabemos que no vas a usar”; “Respeto: nunca prometemos resultados que no podemos garantizar”; “Comunidad: aquí nadie entrena solo”.'
+        },
+        {
+          id: '2.6',
+          essential: false,
+          prompt: '¿Qué creencia sobre tu sector o tu forma de trabajar defiendes, aunque otros piensen distinto?',
+          helper: 'Tu postura clara frente a lo común en tu industria.',
+          type: 'textarea',
+          placeholder: 'Escribe esa convicción o principio que defiendes...',
+          examples: '“El contenido sin estrategia es ruido”; “Entrenar es un hábito, no un castigo”; “Un buen suplemento se explica solo con su etiqueta”.'
+        }
+      ]
+    },
+    {
+      id: 3,
+      shortTitle: 'Oferta y valor',
+      title: 'Oferta, modelo de negocio y diferenciación',
+      desc: 'Tu oferta principal, cómo genera ingresos, transformación real y prueba de diferenciación.',
+      questions: [
+        {
+          id: '3.1',
+          essential: true,
+          prompt: '¿Qué ofreces exactamente y cuál es tu oferta principal?',
+          helper: 'Incluye formato, precio aproximado y cómo se entrega o se compra.',
+          type: 'textarea',
+          placeholder: 'Detalla tu oferta principal, formato, precio aproximado y forma de entrega...',
+          examples: '“Membresía mensual de 300 Bs con clases ilimitadas y reserva por app”; “Proteína de 1 kg a 250 Bs, compra por WhatsApp y entrega a domicilio”; “Plan de entrenamiento de 12 semanas a 500 Bs, entrega en PDF y seguimiento semanal”.'
+        },
+        {
+          id: '3.2',
+          essential: true,
+          prompt: '¿Cómo gana dinero tu marca?',
+          helper: 'Puedes seleccionar varias opciones y detallar planes y precios.',
+          type: 'multiWithText',
+          options: ['Membresías o suscripciones', 'Venta directa de producto', 'Servicios por proyecto', 'Sesiones o clases sueltas', 'Cursos o programas', 'Eventos', 'Alianzas o patrocinios', 'Otro'],
+          otherOption: 'Otro',
+          otherPlaceholder: 'Especifica otra vía de ingresos...',
+          textLabel: 'Detalle de planes, proporción y precios',
+          textPlaceholder: 'Ej. 70 % membresías y 30 % clases sueltas, precios aproximados...',
+          multiline: true,
+          examples: '“70 % membresías y 30 % clases sueltas”; “Venta online y en tiendas aliadas”; “Sesiones individuales y un programa grupal cada trimestre”.'
+        },
+        {
+          id: '3.3',
+          essential: true,
+          prompt: '¿Qué problema resuelves y qué cambia en la vida de la persona después?',
+          helper: 'Piensa en el cambio cotidiano y emocional, no solo en el resultado técnico.',
+          type: 'textarea',
+          placeholder: 'Describe el antes y el después real de tu cliente...',
+          examples: '“Antes no se animaba a entrenar; ahora entrena tres veces por semana y tiene más energía”; “Antes compraba suplementos sin saber qué tomaba; ahora elige con información clara”; “Antes competía sin plan; ahora llega a su evento preparado y con confianza”.'
+        },
+        {
+          id: '3.4',
+          essential: true,
+          prompt: '¿Por qué alguien debería elegirte a ti y no a otra opción?',
+          helper: 'Responde con algo concreto y comprobable, sin usar frases genéricas como “calidad” o “buen servicio”. ¿Cómo se podría comprobar?',
+          type: 'textarea',
+          placeholder: 'Escribe tu diferencial concreto y cómo se comprueba...',
+          examples: '“Corregimos la técnica de cada persona en cada clase; se comprueba viendo una clase”; “Cada lote tiene un análisis de laboratorio publicado; se comprueba en la web”; “Reviso tu progreso cada semana; se comprueba desde la primera sesión”.'
+        },
+        {
+          id: '3.5',
+          essential: true,
+          prompt: 'Completa la frase de posicionamiento',
+          helper: '“Mi marca ayuda a ______ a lograr ______ sin ______ mediante ______.”',
+          type: 'sentenceBuilder',
+          examples: '“…a adultos que nunca entrenaron a ganar fuerza sin lesionarse mediante clases guiadas”; “…a deportistas a recuperarse mejor sin productos confusos mediante suplementos con etiqueta clara”; “…a mujeres emprendedoras a ordenar su alimentación sin dietas extremas mediante planes realistas”.'
+        },
+        {
+          id: '3.6',
+          essential: true,
+          prompt: '¿Qué experiencia, formación, certificaciones, logros o casos de éxito respaldan tu trabajo?',
+          helper: 'Incluye números si los tienes; si todavía no tienes, escribe “por ahora ninguno”.',
+          type: 'textarea',
+          placeholder: 'Años de experiencia, certificaciones, volumen de clientes o casos medibles...',
+          examples: '“Coach certificado, 8 años de experiencia, 120 alumnos atendidos”; “Producto en el mercado desde 2023 y 500 clientes recurrentes”; “Nutricionista titulada y 30 casos de acompañamiento con seguimiento medido”.'
+        },
+        {
+          id: '3.7',
+          essential: false,
+          prompt: '¿Qué material tienes hoy y con permiso para usarlo?',
+          helper: 'Selecciona todo lo que ya tengas disponible y deja un comentario.',
+          type: 'multiWithText',
+          options: ['Fotos profesionales', 'Fotos propias', 'Videos', 'Testimonios escritos', 'Testimonios en video', 'Casos con números', 'Todavía nada'],
+          textLabel: 'Comentario sobre el material disponible',
+          textPlaceholder: 'Describe cantidad, estado o permisos de uso...',
+          multiline: true,
+          examples: '“50 fotos de clases y 3 videos del local”; “Fotos del producto con fondo blanco, sin testimonios”; “Cinco capturas de mensajes de clientes, con permiso”.'
+        }
+      ]
+    },
+    {
+      id: 4,
+      shortTitle: 'Audiencia ideal',
+      title: 'Audiencia y cliente ideal',
+      desc: 'Quién es tu cliente ideal, qué le duele, qué objeciones tiene y cómo compra hoy.',
+      questions: [
+        {
+          id: '4.1',
+          essential: true,
+          prompt: '¿Quién es tu cliente ideal?',
+          helper: 'Edad, situación, ocupación y qué lo convierte en un buen cliente para tu marca.',
+          type: 'textarea',
+          placeholder: 'Describe el perfil concreto de tu cliente ideal...',
+          examples: '“Profesionales de 28 a 40 años que trabajan sentados y quieren volver a entrenar”; “Deportistas amateurs de 20 a 35 años que compiten en eventos locales”; “Mujeres de 30 a 45 años que quieren ordenar su alimentación y tienen poco tiempo”.'
+        },
+        {
+          id: '4.2',
+          essential: false,
+          prompt: '¿Quién NO es tu cliente ideal?',
+          helper: 'Qué perfil prefieres evitar o no encaja con tu propuesta.',
+          type: 'textarea',
+          placeholder: 'Describe con claridad quién no encaja con tu marca...',
+          examples: '“Quien busca solo el precio más bajo”; “Quien no puede asistir al menos dos veces por semana”; “Quien busca resultados rápidos sin cambiar hábitos”.'
+        },
+        {
+          id: '4.3',
+          essential: true,
+          prompt: '¿Qué dolor o frustración lo lleva a buscarte?',
+          helper: 'Selecciona las opciones que apliquen y explica el contexto.',
+          type: 'multiWithText',
+          options: ['Falta de tiempo', 'Falta de conocimiento', 'Miedo a no encajar o a hacerlo mal', 'Mala experiencia previa', 'Presupuesto limitado', 'No ve resultados', 'Otro'],
+          otherOption: 'Otro',
+          otherPlaceholder: 'Indica otro dolor o frustración...',
+          textLabel: 'Explicación',
+          textPlaceholder: 'Cuéntanos cómo vive esa frustración antes de encontrarte...',
+          multiline: true,
+          examples: '“Empezó varias veces en un gimnasio y lo dejó por no sentirse acompañado”; “Compró productos que no funcionaron y desconfía”; “Tiene un evento próximo y no sabe cómo prepararse”.'
+        },
+        {
+          id: '4.4',
+          essential: true,
+          prompt: '¿Qué desea lograr realmente tu cliente?',
+          helper: 'Piensa en el cambio de vida o de situación, no solo en el resultado técnico.',
+          type: 'textarea',
+          placeholder: '¿Qué quiere sentir o conquistar realmente en su vida?',
+          examples: '“Sentirse fuerte y seguro, no solo bajar de peso”; “Rendir mejor en su competencia y sentirse orgulloso”; “Recuperar energía para jugar con sus hijos”.'
+        },
+        {
+          id: '4.5',
+          essential: true,
+          prompt: '¿Qué piensa, teme o dice que le impide tomar acción?',
+          helper: 'Selecciona las objeciones más comunes y escribe las tres más frecuentes con sus propias palabras.',
+          type: 'multiWithText',
+          options: ['Precio', 'Tiempo', '“No es para mí”', 'Desconfianza', 'Falta de información', 'Mala experiencia previa', 'Distancia o ubicación', 'Otro'],
+          otherOption: 'Otro',
+          otherPlaceholder: 'Indica otra objeción frecuente...',
+          textLabel: 'Las tres objeciones más frecuentes (con sus propias palabras)',
+          textPlaceholder: '1. ...\n2. ...\n3. ...',
+          multiline: true,
+          examples: '“Es muy caro para lo que ofrece”; “No tengo tiempo para ir todos los días”; “No sé si es para principiantes”.'
+        },
+        {
+          id: '4.6',
+          essential: false,
+          prompt: '¿Tu cliente ya sabe que tiene el problema?',
+          helper: 'Selecciona solo una opción y añade una breve explicación.',
+          type: 'singleWithText',
+          options: ['Lo sabe y busca solución', 'Lo sabe, pero no actúa', 'Todavía no lo reconoce', 'Depende del tipo de cliente'],
+          textLabel: 'Explicación',
+          textPlaceholder: 'Explica el nivel de conciencia que notas en quienes te buscan...',
+          multiline: true,
+          examples: '“Sabe que está sedentario, pero cree que no tiene tiempo”; “Ve que sus resultados no mejoran, pero no sabe por qué”; “No sabe que existe una forma más simple de resolverlo”.'
+        },
+        {
+          id: '4.7',
+          essential: false,
+          prompt: '¿Dónde pasa su tiempo y cómo decide?',
+          helper: 'Selecciona los canales relevantes e indica quién influye en su decisión.',
+          type: 'multiWithText',
+          options: ['Instagram', 'TikTok', 'Facebook', 'YouTube', 'WhatsApp', 'Google o Google Maps', 'Recomendaciones de conocidos', 'Eventos', 'Otro'],
+          otherOption: 'Otro',
+          otherPlaceholder: 'Especifica otro canal o espacio...',
+          textLabel: '¿Quién o qué influye en su decisión?',
+          textPlaceholder: 'Ej. Recomiendan amigos, revisa Instagram, consulta con su pareja...',
+          multiline: true,
+          examples: '“Decide por recomendación de amigos y revisa Instagram antes de ir”; “Compra después de ver videos en TikTok”; “Consulta a su pareja o a su médico antes de decidir”.'
+        },
+        {
+          id: '4.8',
+          essential: true,
+          prompt: '¿Cómo llega hoy un cliente nuevo y qué pasa desde el primer contacto hasta la compra o inscripción?',
+          helper: 'Describe el recorrido completo actual.',
+          type: 'textarea',
+          placeholder: 'Ej. Escribe por WhatsApp, agenda prueba, se inscribe...',
+          examples: '“Escribe por WhatsApp, agenda una clase de prueba y se inscribe a los 3 días”; “Ve el producto en Instagram, pregunta por mensaje y paga por QR”; “Me contacta por recomendación, hacemos una llamada y elige un plan”.'
+        }
+      ]
+    },
+    {
+      id: 5,
+      shortTitle: 'Personalidad y tono',
+      title: 'Personalidad, tono e identidad',
+      desc: 'Carácter de la marca, emociones que genera, voz escrita, vocabulario e identidad visual.',
+      questions: [
+        {
+          id: '5.1',
+          essential: true,
+          prompt: 'Si tu marca fuera una persona, ¿cómo sería?',
+          helper: 'Selecciona hasta 5 rasgos y escribe una frase que resuma su carácter.',
+          type: 'multiWithText',
+          maxSelect: 5,
+          options: ['Cercana', 'Profesional', 'Disciplinada', 'Divertida', 'Inspiradora', 'Técnica', 'Premium', 'Rebelde', 'Educativa', 'Empática', 'Otro'],
+          otherOption: 'Otro',
+          otherPlaceholder: 'Otro rasgo de personalidad...',
+          textLabel: 'Frase que resume su personalidad',
+          textPlaceholder: 'Ej. Un amigo exigente que te empuja sin juzgarte...',
+          multiline: false,
+          examples: '“Un amigo exigente que te empuja sin juzgarte”; “Un científico que explica las cosas fáciles”; “Un coach serio que siempre dice la verdad”.'
+        },
+        {
+          id: '5.2',
+          essential: false,
+          prompt: '¿Cómo NO quieres que te perciban?',
+          helper: 'Etiquetas, clichés o impresiones que quieres evitar por completo.',
+          type: 'textarea',
+          placeholder: 'Ej. Como una marca que vende humo, como algo frío...',
+          examples: '“Como un gimnasio más”; “Como una marca que vende humo”; “Como algo solo para atletas de élite”.'
+        },
+        {
+          id: '5.3',
+          essential: false,
+          prompt: '¿Qué emociones quieres que sienta quien ve tu contenido o te visita?',
+          helper: 'Selecciona hasta 3 emociones y agrega una breve explicación.',
+          type: 'multiWithText',
+          maxSelect: 3,
+          options: ['Confianza', 'Motivación', 'Pertenencia', 'Curiosidad', 'Tranquilidad', 'Admiración', 'Diversión', 'Otro'],
+          otherOption: 'Otro',
+          otherPlaceholder: 'Especifica otra emoción...',
+          textLabel: 'Explicación',
+          textPlaceholder: '¿Por qué es importante que sientan esas emociones?',
+          multiline: true,
+          examples: '“Quiero que sientan que aquí nadie los juzga”; “Quiero que sientan que eligen con información clara”; “Quiero que sientan que alguien los guía paso a paso”.'
+        },
+        {
+          id: '5.4',
+          essential: true,
+          prompt: '¿Cómo hablas? Define tu tono y tu estilo.',
+          helper: 'Selecciona una opción en cada uno de los cuatro ejes de comunicación.',
+          type: 'toneStyle',
+          groups: [
+            { key: 'nivel', label: 'Nivel', options: ['Formal', 'Cercano', 'Técnico', 'Coloquial'] },
+            { key: 'trato', label: 'Trato', options: ['Tú', 'Vos', 'Usted'] },
+            { key: 'emojis', label: 'Emojis', options: ['Nunca', 'Pocos', 'Muchos'] },
+            { key: 'hashtags', label: 'Hashtags', options: ['Ninguno', 'Pocos', 'Muchos'] }
+          ]
+        },
+        {
+          id: '5.5',
+          essential: false,
+          prompt: '¿Qué palabras o frases representan a tu marca y cuáles nunca usarías?',
+          helper: 'Construye tu diccionario propio de marca.',
+          type: 'twoColumnOpen',
+          leftLabel: 'Sí nos representan',
+          leftPlaceholder: 'Ej. criterio, constancia, paso a paso, ingredientes claros...',
+          rightLabel: 'Nunca usaríamos',
+          rightPlaceholder: 'Ej. milagro, garantizado, fácil y sin esfuerzo...',
+          examples: 'Ejemplo 1: “Sí: criterio, constancia. No: milagro, garantizado” · Ejemplo 2: “Sí: ingredientes claros. No: quema grasa rápido” · Ejemplo 3: “Sí: paso a paso. No: fácil y sin esfuerzo”.'
+        },
+        {
+          id: '5.6',
+          essential: false,
+          prompt: '¿Qué tienes de identidad visual y qué debe transmitir?',
+          helper: 'Marca lo que ya tienes definido y describe el estilo visual deseado.',
+          type: 'multiWithText',
+          options: ['Logo', 'Colores definidos', 'Tipografías', 'Manual de marca', 'Nada definido'],
+          textLabel: 'Descripción visual',
+          textPlaceholder: 'Describe colores, fotografía, referencias o sensación visual...',
+          multiline: true,
+          examples: '“Minimalista, fondo blanco y tipografía bold”; “Colores vivos que transmiten energía”; “Oscuro y premium, con fotografía en blanco y negro”.'
+        },
+        {
+          id: '5.7',
+          essential: false,
+          prompt: 'Nombra 2 o 3 marcas o personas que admires, de cualquier rubro, y qué te gusta específicamente de cada una.',
+          helper: 'Indica qué elemento valoras de cada referente.',
+          type: 'textarea',
+          placeholder: 'Ej. Marca A: su coherencia visual...\nMarca B: su claridad al comunicar...',
+          examples: '“Marca A: su coherencia visual en todas sus piezas”; “Marca B: cómo explica sus productos sin tecnicismos”; “Persona C: su honestidad al hablar de sus errores”.'
+        }
+      ]
+    },
+    {
+      id: 6,
+      shortTitle: 'Competencia',
+      title: 'Competencia y alternativas',
+      desc: 'Con quién compites directamente, qué alternativas sustituyen tu oferta y tu ventaja.',
+      questions: [
+        {
+          id: '6.1',
+          essential: true,
+          prompt: '¿Con quién te comparan o a quién eligen en lugar de ti?',
+          helper: 'Escribe nombres y @usuarios o enlaces de redes/web.',
+          type: 'textarea',
+          placeholder: 'Lista tus competidores directos con sus nombres y perfiles...',
+          examples: '“Otro box de la ciudad y dos gimnasios tradicionales, con sus @usuarios”; “Dos marcas de suplementos importadas que se venden por Instagram”; “Otros entrenadores personales de mi zona, con sus perfiles”.'
+        },
+        {
+          id: '6.2',
+          essential: true,
+          prompt: '¿Qué alternativas que no son competidores directos resuelven el mismo problema?',
+          helper: 'Puedes elegir varias opciones y añadir un comentario.',
+          type: 'multiWithText',
+          options: ['Hacerlo por su cuenta', 'En casa', 'Con videos', 'Apps', 'Otro tipo de negocio parecido', 'Un conocido o familiar', 'No hacer nada', 'Otro'],
+          otherOption: 'Otro',
+          otherPlaceholder: 'Indica otra alternativa indirecta...',
+          textLabel: 'Comentario adicional',
+          textPlaceholder: '¿Cuál de estas alternativas aparece con más frecuencia?',
+          multiline: true,
+          examples: '“Entrenar en casa con videos gratuitos”; “Comprar en el mercado sin marca”; “Pedirle consejo a un amigo que entrena”.'
+        },
+        {
+          id: '6.3',
+          essential: false,
+          prompt: '¿Qué hacen mejor que tú y qué haces mejor que ellos?',
+          helper: 'Contrasta con honestidad sus fortalezas frente a las tuyas.',
+          type: 'twoColumnOpen',
+          leftLabel: 'Qué hacen mejor ellos',
+          leftPlaceholder: 'Ej. Precio más bajo, más alcance, más variedad...',
+          rightLabel: 'Qué haces mejor tú',
+          rightPlaceholder: 'Ej. Atención personalizada, claridad, seguimiento...',
+          examples: '“Ellos: precio más bajo. Nosotros: atención personalizada”; “Ellos: más variedad. Nosotros: información clara”; “Ellos: más seguidores. Yo: seguimiento individual”.'
+        }
+      ]
+    },
+    {
+      id: 7,
+      shortTitle: 'Marketing actual',
+      title: 'Marketing actual y contenido',
+      desc: 'Frecuencia de publicación, experiencias previas, inversión, origen de clientes y métricas.',
+      questions: [
+        {
+          id: '7.1',
+          essential: true,
+          prompt: '¿Creas contenido hoy? ¿Con qué frecuencia, dónde y qué resultados ves?',
+          helper: 'Elige una frecuencia y detalla canales y resultados.',
+          type: 'singleWithText',
+          options: ['No publico', 'Menos de 1 por semana', 'De 1 a 3 por semana', '4 o más por semana', 'Todos los días'],
+          textLabel: 'Dónde publicas y qué resultados observas',
+          textPlaceholder: 'Ej. Publico en Instagram 2 veces por semana, alcance bajo o pocos mensajes...',
+          multiline: true,
+          examples: '“Publico 2 veces por semana en Instagram y recibo pocos mensajes”; “Subo historias a diario, pero el alcance es bajo”; “Casi no publico; los clientes llegan por recomendación”.'
+        },
+        {
+          id: '7.2',
+          essential: false,
+          prompt: '¿Qué ya probaste en marketing y qué resultado tuvo?',
+          helper: 'Pauta, promociones, referidos, colaboraciones, volantes, etc.',
+          type: 'textarea',
+          placeholder: 'Cuéntanos qué acciones probaste y qué funcionó o no funcionó...',
+          examples: '“Pauta en Instagram durante un mes; llegaron mensajes, pero pocos compraron”; “Descuento por traer amigos; funcionó con 4 personas”; “Colaboración con un influencer local; no vi cambios en las ventas”.'
+        },
+        {
+          id: '7.3',
+          essential: true,
+          prompt: '¿Cuánto inviertes hoy en captar clientes, incluyendo descuentos, regalos y tu tiempo?',
+          helper: 'Incluye dinero mensual aproximado, promociones y horas dedicadas.',
+          type: 'textarea',
+          placeholder: 'Ej. 200 Bs al mes en pauta, muestras gratis y 5 horas por semana...',
+          examples: '“Nada de dinero y 5 horas por semana”; “200 Bs al mes en pauta y un descuento del 10 %”; “Muestras gratis y 3 horas semanales”.'
+        },
+        {
+          id: '7.4',
+          essential: true,
+          prompt: '¿De dónde vienen hoy tus clientes?',
+          helper: 'Selecciona los canales activos e indica el porcentaje aproximado de cada uno.',
+          type: 'multiWithText',
+          options: ['Recomendación', 'Redes sociales', 'Pasan por el lugar', 'Eventos', 'Google o Google Maps', 'Alianzas', 'Otro'],
+          otherOption: 'Otro',
+          otherPlaceholder: 'Indica otra fuente de clientes...',
+          textLabel: 'Porcentaje aproximado de cada fuente',
+          textPlaceholder: 'Ej. 60 % recomendación, 30 % Instagram y 10 % eventos...',
+          multiline: true,
+          examples: '“60 % recomendación, 30 % Instagram y 10 % eventos”; “80 % online y 20 % tiendas aliadas”; “Casi todo por recomendación”.'
+        },
+        {
+          id: '7.5',
+          essential: false,
+          prompt: '¿Qué números conoces y qué registros tienes?',
+          helper: 'Marca qué métricas conoces hoy, dónde las registras y anota tus cifras reales.',
+          type: 'metricsAndRecords',
+          numbersOptions: ['Seguidores', 'Alcance', 'Consultas por mes', 'Clientes nuevos por mes', 'Bajas por mes', 'Ticket promedio', 'Ninguno'],
+          recordsOptions: ['Excel', 'Software', 'Cuaderno', 'Chats de WhatsApp', 'App de reservas o ventas', 'Ninguno'],
+          textLabel: 'Cifras y detalles de tus registros actuales',
+          textPlaceholder: 'Ej. 60 clientes activos, ticket de 150 Bs, todo en Excel...',
+          examples: '“60 clientes activos, 5 bajas por mes y registros en Excel”; “300 pedidos al mes, ticket de 150 Bs y ventas en una app”; “10 consultas por mes y los chats de WhatsApp como único registro”.'
+        }
+      ]
+    },
+    {
+      id: 8,
+      shortTitle: 'Objetivos y capacidad',
+      title: 'Objetivos y capacidad',
+      desc: 'Metas a 90 días y 12 meses, indicadores clave, plataformas, horas semanales y límites.',
+      questions: [
+        {
+          id: '8.1',
+          essential: true,
+          prompt: '¿Cuál es el objetivo principal de tu marketing en los próximos 90 días?',
+          helper: 'Selecciona solo una opción e indica también un número y un plazo.',
+          type: 'singleWithText',
+          options: ['Ganar seguidores', 'Conseguir consultas o contactos', 'Aumentar ventas', 'Posicionarme como referente', 'Retener clientes', 'Lanzar algo nuevo'],
+          textLabel: 'Número meta y plazo concreto',
+          textPlaceholder: 'Ej. Conseguir 20 clases de prueba y 10 inscripciones en 90 días...',
+          multiline: false,
+          examples: '“Conseguir 20 clases de prueba y 10 inscripciones”; “Vender 40 unidades del producto nuevo”; “Pasar de 200 a 500 seguidores calificados”.'
+        },
+        {
+          id: '8.2',
+          essential: false,
+          prompt: '¿Qué tendría que pasar en 12 meses para que digas que funcionó?',
+          helper: 'Define cómo se vería un año realmente exitoso.',
+          type: 'textarea',
+          placeholder: 'Ej. Tener 100 socios activos y lista de espera en horas pico...',
+          examples: '“Tener 100 socios activos y lista de espera en horas pico”; “Estar en 10 tiendas con recompra mensual”; “Tener una agenda con 15 clientes recurrentes”.'
+        },
+        {
+          id: '8.3',
+          essential: false,
+          prompt: '¿Qué métricas vas a mirar?',
+          helper: 'Puedes seleccionar varias opciones e indicar el porqué.',
+          type: 'multiWithText',
+          options: ['Seguidores', 'Alcance', 'Guardados y compartidos', 'Mensajes recibidos', 'Consultas', 'Ventas', 'Recompra', 'Otra'],
+          otherOption: 'Otra',
+          otherPlaceholder: 'Especifica otra métrica...',
+          textLabel: '¿Por qué eliges esas métricas?',
+          textPlaceholder: 'Explica qué te indica cada métrica elegida...',
+          multiline: true,
+          examples: '“Mensajes recibidos, porque indican interés real”; “Ventas, porque es lo que sostiene el negocio”; “Guardados, porque muestran que el contenido sirve”.'
+        },
+        {
+          id: '8.4',
+          essential: true,
+          prompt: '¿En qué plataformas quieres enfocarte?',
+          helper: 'Puedes seleccionar varias opciones e indicar cuál es la prioritaria.',
+          type: 'multiWithText',
+          options: ['Instagram', 'TikTok', 'Facebook', 'YouTube', 'LinkedIn', 'WhatsApp', 'Google Maps', 'Otra'],
+          otherOption: 'Otra',
+          otherPlaceholder: 'Indica otra plataforma...',
+          textLabel: '¿Cuál es la plataforma prioritaria?',
+          textPlaceholder: 'Ej. Instagram como principal y TikTok como secundaria...',
+          multiline: false,
+          examples: '“Instagram como principal y TikTok como secundaria”; “Solo Instagram y WhatsApp”; “Facebook para mi público mayor y Google Maps para búsquedas locales”.'
+        },
+        {
+          id: '8.5',
+          essential: true,
+          prompt: '¿Cuántas horas reales por semana puedes dedicar al contenido y quién lo produce?',
+          helper: 'Selecciona un rango realista e indica quién produce o edita el contenido.',
+          type: 'singleWithText',
+          options: ['Menos de 2 horas', 'De 2 a 5 horas', 'De 5 a 10 horas', 'Más de 10 horas'],
+          textLabel: 'Cómo y quién producirá el contenido',
+          textPlaceholder: 'Ej. 3 horas por semana, yo solo / Con editor de video...',
+          multiline: false,
+          examples: '“3 horas, yo solo”; “10 horas con un editor de video”; “5 horas entre dos personas”.'
+        },
+        {
+          id: '8.6',
+          essential: true,
+          prompt: '¿Qué límites tienes? Temas que no tocarías, formatos que no harías o restricciones.',
+          helper: 'Puedes seleccionar varias opciones y explicar los límites con claridad.',
+          type: 'multiWithText',
+          options: ['No muestro mi rostro', 'No grabo video', 'No hablo de política ni de religión', 'No muestro a mis clientes', 'No uso música con derechos', 'Otro'],
+          otherOption: 'Otro',
+          otherPlaceholder: 'Indica otro límite o restricción...',
+          textLabel: 'Explicación de tus límites',
+          textPlaceholder: 'Detalla qué no te gustaría hacer o mostrar...',
+          multiline: true,
+          examples: '“No grabo video; solo fotos y texto”; “No muestro a menores de edad”; “No hablo de dietas ni de peso”.'
+        },
+        {
+          id: '8.7',
+          essential: false,
+          prompt: '¿Qué fechas importantes hay en los próximos 6 meses?',
+          helper: 'Usa una o varias opciones para construir tu respuesta y detalla las fechas.',
+          type: 'multiWithText',
+          options: ['Lanzamientos', 'Eventos', 'Temporadas altas o bajas', 'Promociones'],
+          textLabel: 'Fechas clave y detalles',
+          textPlaceholder: 'Ej. Aniversario en marzo, lanzamiento en mayo, temporada baja en invierno...',
+          multiline: true,
+          examples: '“Evento de aniversario en marzo”; “Lanzamiento de un producto nuevo en mayo”; “Temporada baja en las vacaciones de invierno”.'
+        }
+      ]
+    },
+    {
+      id: 9,
+      shortTitle: 'Acción y bios',
+      title: 'Acción deseada, bios y destacadas',
+      desc: 'El llamado a la acción principal, tu frase descriptiva, embudo de compra y preguntas frecuentes.',
+      questions: [
+        {
+          id: '9.1',
+          essential: true,
+          prompt: '¿Qué quieres que haga una persona al llegar a tu perfil?',
+          helper: 'Selecciona solo una acción prioritaria y completa el detalle (palabra clave, enlace, etc.).',
+          type: 'singleWithText',
+          options: ['Escribirme por WhatsApp', 'Agendar una consulta', 'Comprar', 'Reservar una clase de prueba', 'Seguirme', 'Visitar el local', 'Otra'],
+          otherOption: 'Otra',
+          otherPlaceholder: 'Especifica otra acción deseada...',
+          textLabel: 'Completa tu respuesta',
+          textPlaceholder: 'Ej. Escribir PRUEBA para reservar una clase gratis...',
+          multiline: true,
+          examples: '“Escribir PRUEBA para reservar una clase gratis”; “Hacer clic en el enlace para comprar”; “Escribir AGENDA para una llamada de 15 minutos”.'
+        },
+        {
+          id: '9.2',
+          essential: true,
+          prompt: '¿Cómo quieres que te describan en una frase? ¿Quieres también una versión en inglés?',
+          helper: 'Escribe tu frase ideal y marca si deseas también la versión en inglés.',
+          type: 'textareaWithToggle',
+          placeholder: 'Escribe la frase con la que quieres que recuerden tu marca...',
+          toggleLabel: 'Sí, también quiero una versión en inglés',
+          examples: '“El lugar donde nadie entrena solo”; “Suplementos claros, resultados reales”; “Entrenamiento con criterio, no con modas”.'
+        },
+        {
+          id: '9.3',
+          essential: false,
+          prompt: '¿Cuál es el paso a paso para comprarte o trabajar contigo?',
+          helper: 'Describe cómo es el flujo desde el primer interés hasta el cierre.',
+          type: 'textarea',
+          placeholder: '1. ...\n2. ...\n3. ...\n4. ...',
+          examples: 'Ejemplo 1: “1. Clase de prueba, 2. Evaluación, 3. Elección del plan, 4. Seguimiento mensual” · Ejemplo 2: “1. Eliges el producto, 2. Escribes por WhatsApp, 3. Pagas, 4. Recibes en 48 horas” · Ejemplo 3: “1. Llamada inicial, 2. Plan personalizado, 3. Revisión semanal”.'
+        },
+        {
+          id: '9.4',
+          essential: false,
+          prompt: '¿Qué preguntas te hacen siempre antes de comprar o inscribirse?',
+          helper: 'Las dudas que aparecen en casi cada conversación.',
+          type: 'textarea',
+          placeholder: 'Lista las preguntas que más se repiten antes de comprar...',
+          examples: '“¿Cuánto cuesta y qué incluye?”; “¿Hay prueba gratis?”; “¿Hasta qué hora atienden?”.'
+        }
+      ]
+    },
+    {
+      id: 10,
+      shortTitle: 'Cierre',
+      title: 'Cierre',
+      desc: 'Inquietudes principales y cualquier contexto adicional relevante para tu estrategia.',
+      questions: [
+        {
+          id: '10.1',
+          essential: false,
+          prompt: '¿Qué es lo que más te preocupa hoy de tu marca?',
+          helper: 'Tu principal cuello de botella, duda o riesgo actual.',
+          type: 'textarea',
+          placeholder: 'Cuéntanos qué es lo que más te preocupa hoy...',
+          examples: '“Que no se note lo que me diferencia”; “Que los clientes se vayan al tercer mes”; “Que dependo demasiado de mí para todo”.'
+        },
+        {
+          id: '10.2',
+          essential: false,
+          prompt: '¿Qué no te preguntamos y consideras importante que sepamos?',
+          helper: 'Cambios próximos, restricciones particulares o contexto clave.',
+          type: 'textarea',
+          placeholder: 'Agrega cualquier detalle o contexto que debamos tener en cuenta...',
+          examples: '“Un cambio que viene en mi negocio”; “Una experiencia anterior que marcó mi forma de trabajar”; “Una restricción que no mencioné”.'
+        }
+      ]
+    }
+  ];
+
+  const ALL_QUESTIONS = BLOCKS.flatMap(b => b.questions.map(q => ({ ...q, blockId: b.id, blockTitle: b.title })));
+  const ESSENTIAL_QUESTIONS = ALL_QUESTIONS.filter(q => q.essential);
+
+  const defaultState = () => ({
+    currentStep: 1, // 1..10 = blocks, 11 = summary
+    mode: 'all',    // 'all' | 'essential'
+    answers: {},
+    contactEmail: '',
+    contactPhone: '',
+    submittedAt: null
+  });
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      return { ...defaultState(), ...parsed, answers: parsed.answers || {} };
+    } catch {
+      return defaultState();
+    }
+  }
+
+  let state = loadState();
+  let saveTimer = null;
+
+  function persistState(instant = false) {
+    const commit = () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const stEl = document.getElementById('saveStatus');
+        if (stEl) {
+          const t = new Date().toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit' });
+          stEl.innerHTML = `<span class="save-dot"></span><span>Guardado ${t}</span>`;
+        }
+      } catch {}
+    };
+    if (instant) {
+      clearTimeout(saveTimer);
+      commit();
+    } else {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(commit, 180);
+    }
+  }
+
+  function getAnswer(qId) {
+    if (!state.answers[qId]) state.answers[qId] = {};
+    return state.answers[qId];
+  }
+
+  function hasNonEmpty(v) {
+    return typeof v === 'string' && v.trim().length > 0;
+  }
+
+  function isQuestionAnswered(q) {
+    const a = state.answers[q.id];
+    if (!a) return false;
+    switch (q.type) {
+      case 'brandIdentity':
+        return hasNonEmpty(a.brandName) || hasNonEmpty(a.selected);
+      case 'textarea':
+        return hasNonEmpty(a.text);
+      case 'textareaWithToggle':
+        return hasNonEmpty(a.text);
+      case 'singleWithText':
+        return hasNonEmpty(a.selected) || hasNonEmpty(a.text);
+      case 'multiWithText':
+        return (Array.isArray(a.selected) && a.selected.length > 0) || hasNonEmpty(a.text) || hasNonEmpty(a.otherText);
+      case 'sentenceBuilder':
+        return hasNonEmpty(a.who) || hasNonEmpty(a.goal) || hasNonEmpty(a.without) || hasNonEmpty(a.through);
+      case 'toneStyle':
+        return q.groups.some(g => hasNonEmpty(a[g.key]));
+      case 'twoColumnOpen':
+        return hasNonEmpty(a.left) || hasNonEmpty(a.right);
+      case 'metricsAndRecords':
+        return (Array.isArray(a.numbers) && a.numbers.length > 0) || (Array.isArray(a.records) && a.records.length > 0) || hasNonEmpty(a.text);
+      default:
+        return false;
+    }
+  }
+
+  function formatAnswerText(q) {
+    const a = state.answers[q.id] || {};
+    const parts = [];
+    switch (q.type) {
+      case 'brandIdentity': {
+        if (hasNonEmpty(a.brandName)) parts.push(`Nombre: ${a.brandName.trim()}`);
+        if (hasNonEmpty(a.selected)) {
+          const extra = a.selected === q.mixtaTrigger && hasNonEmpty(a.mixtaText) ? ` (${a.mixtaText.trim()})` : '';
+          parts.push(`Tipo: ${a.selected}${extra}`);
+        }
+        break;
+      }
+      case 'textarea':
+        if (hasNonEmpty(a.text)) parts.push(a.text.trim());
+        break;
+      case 'textareaWithToggle':
+        if (hasNonEmpty(a.text)) parts.push(a.text.trim());
+        if (a.english) parts.push('Versión en inglés: Sí, también desea versión en inglés.');
+        break;
+      case 'singleWithText': {
+        if (hasNonEmpty(a.selected)) {
+          const extra = q.otherOption && a.selected === q.otherOption && hasNonEmpty(a.otherText) ? ` (${a.otherText.trim()})` : '';
+          parts.push(`Selección: ${a.selected}${extra}`);
+        }
+        if (hasNonEmpty(a.text)) parts.push(`Detalle: ${a.text.trim()}`);
+        break;
+      }
+      case 'multiWithText': {
+        if (Array.isArray(a.selected) && a.selected.length > 0) {
+          const mapped = a.selected.map(opt => (opt === q.otherOption && hasNonEmpty(a.otherText)) ? `${opt}: ${a.otherText.trim()}` : opt);
+          parts.push(`Selección: ${mapped.join(', ')}`);
+        }
+        if (hasNonEmpty(a.text)) parts.push(`${q.textLabel || 'Detalle'}: ${a.text.trim()}`);
+        break;
+      }
+      case 'sentenceBuilder': {
+        const w = (a.who || '').trim();
+        const g = (a.goal || '').trim();
+        const wo = (a.without || '').trim();
+        const th = (a.through || '').trim();
+        if (w || g || wo || th) {
+          parts.push(`Mi marca ayuda a ${w || '______'} a lograr ${g || '______'} sin ${wo || '______'} mediante ${th || '______'}.`);
+        }
+        break;
+      }
+      case 'toneStyle': {
+        q.groups.forEach(g => {
+          if (hasNonEmpty(a[g.key])) parts.push(`${g.label}: ${a[g.key]}`);
+        });
+        break;
+      }
+      case 'twoColumnOpen': {
+        if (hasNonEmpty(a.left)) parts.push(`${q.leftLabel}: ${a.left.trim()}`);
+        if (hasNonEmpty(a.right)) parts.push(`${q.rightLabel}: ${a.right.trim()}`);
+        break;
+      }
+      case 'metricsAndRecords': {
+        if (Array.isArray(a.numbers) && a.numbers.length > 0) parts.push(`Números: ${a.numbers.join(', ')}`);
+        if (Array.isArray(a.records) && a.records.length > 0) parts.push(`Registros: ${a.records.join(', ')}`);
+        if (hasNonEmpty(a.text)) parts.push(`Detalle: ${a.text.trim()}`);
+        break;
+      }
+    }
+    return parts.join('\n');
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getActivePool() {
+    return state.mode === 'essential' ? ESSENTIAL_QUESTIONS : ALL_QUESTIONS;
+  }
+
+  function getBlockVisibleQuestions(block) {
+    return state.mode === 'essential' ? block.questions.filter(q => q.essential) : block.questions;
+  }
+
+  function updateProgressUI() {
+    const pool = getActivePool();
+    const answeredCount = pool.filter(isQuestionAnswered).length;
+    const total = pool.length;
+    const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+    document.getElementById('progressText').textContent = `${answeredCount} / ${total} · ${pct}%`;
+    document.getElementById('progressFill').style.width = `${pct}%`;
+
+    document.getElementById('btnModeAll').classList.toggle('active', state.mode === 'all');
+    document.getElementById('btnModeEss').classList.toggle('active', state.mode === 'essential');
+    document.getElementById('essentialTotalLabel').textContent = String(ESSENTIAL_QUESTIONS.length);
+  }
+
+  function renderNavs() {
+    const sidebarNav = document.getElementById('sidebarNav');
+    const mobilePills = document.getElementById('mobilePills');
+
+    sidebarNav.innerHTML = '';
+    mobilePills.innerHTML = '';
+
+    BLOCKS.forEach(block => {
+      const visibleQs = getBlockVisibleQuestions(block);
+      const doneCount = visibleQs.filter(isQuestionAnswered).length;
+      const total = visibleQs.length;
+      const isComplete = total > 0 && doneCount === total;
+      const isActive = state.currentStep === block.id;
+
+      // Sidebar item
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `nav-block-btn${isActive ? ' active' : ''}`;
+      btn.innerHTML = `
+        <span class="nb-num">${String(block.id).padStart(2, '0')}</span>
+        <span class="nb-title">${escapeHtml(block.shortTitle)}</span>
+        <span class="nb-count${isComplete ? ' done' : ''}">${doneCount}/${total}</span>
+      `;
+      btn.addEventListener('click', () => goToStep(block.id));
+      li.appendChild(btn);
+      sidebarNav.appendChild(li);
+
+      // Mobile pill
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = `mobile-pill${isActive ? ' active' : ''}${isComplete ? ' complete' : ''}`;
+      pill.textContent = `${String(block.id).padStart(2, '0')} · ${block.shortTitle} (${doneCount}/${total})`;
+      pill.addEventListener('click', () => goToStep(block.id));
+      mobilePills.appendChild(pill);
+    });
+
+    // Summary nav entry (step 11)
+    const sumLi = document.createElement('li');
+    const sumBtn = document.createElement('button');
+    sumBtn.type = 'button';
+    sumBtn.className = `nav-block-btn${state.currentStep === 11 ? ' active' : ''}`;
+    sumBtn.innerHTML = `
+      <span class="nb-num">11</span>
+      <span class="nb-title">Resumen y envío</span>
+      <span class="nb-count">Final</span>
+    `;
+    sumBtn.addEventListener('click', () => goToStep(11));
+    sumLi.appendChild(sumBtn);
+    sidebarNav.appendChild(sumLi);
+
+    const sumPill = document.createElement('button');
+    sumPill.type = 'button';
+    sumPill.className = `mobile-pill${state.currentStep === 11 ? ' active' : ''}`;
+    sumPill.textContent = 'Resumen y envío';
+    sumPill.addEventListener('click', () => goToStep(11));
+    mobilePills.appendChild(sumPill);
+
+    // Keep active mobile pill centered horizontally without shifting vertical page scroll
+    const activePill = mobilePills.querySelector('.mobile-pill.active');
+    if (activePill) {
+      const targetLeft = activePill.offsetLeft - (mobilePills.clientWidth / 2) + (activePill.offsetWidth / 2);
+      mobilePills.scrollLeft = Math.max(0, targetLeft);
+    }
+  }
+
+  function createPill(label, type, name, isSelected) {
+    const lbl = document.createElement('label');
+    lbl.className = `opt-pill ${type}${isSelected ? ' selected' : ''}`;
+    const input = document.createElement('input');
+    input.type = type;
+    input.name = name;
+    input.value = label;
+    input.checked = isSelected;
+
+    const ind = document.createElement('span');
+    ind.className = 'opt-indicator';
+    ind.innerHTML = type === 'checkbox'
+      ? (isSelected ? CHECK_SVG : '')
+      : (isSelected ? '<span style="width:6px;height:6px;border-radius:50%;background:#fff;display:block"></span>' : '');
+
+    const text = document.createElement('span');
+    text.textContent = label;
+
+    lbl.appendChild(input);
+    lbl.appendChild(ind);
+    lbl.appendChild(text);
+    return { lbl, input, ind };
+  }
+
+  function refreshPillsUI(container, isRadio) {
+    container.querySelectorAll('.opt-pill').forEach(pill => {
+      const inp = pill.querySelector('input');
+      const ind = pill.querySelector('.opt-indicator');
+      const checked = inp.checked;
+      pill.classList.toggle('selected', checked);
+      if (isRadio) {
+        ind.innerHTML = checked ? '<span style="width:6px;height:6px;border-radius:50%;background:#fff;display:block"></span>' : '';
+      } else {
+        ind.innerHTML = checked ? CHECK_SVG : '';
+      }
+    });
+  }
+
+  function renderQuestionCard(q) {
+    const a = getAnswer(q.id);
+    const card = document.createElement('article');
+    card.className = 'q-card';
+    card.dataset.qid = q.id;
+
+    // Top row
+    const top = document.createElement('div');
+    top.className = 'q-top';
+
+    const metaLeft = document.createElement('div');
+    metaLeft.className = 'q-meta-left';
+
+    const code = document.createElement('span');
+    code.className = 'q-code';
+    code.textContent = `Pregunta ${q.id}`;
+    metaLeft.appendChild(code);
+
+    if (q.essential) {
+      const badge = document.createElement('span');
+      badge.className = 'q-badge-star';
+      badge.innerHTML = `${STAR_SVG} Esencial`;
+      metaLeft.appendChild(badge);
+    }
+    top.appendChild(metaLeft);
+
+    if (q.maxSelect) {
+      const selCount = Array.isArray(a.selected) ? a.selected.length : 0;
+      const cap = document.createElement('span');
+      cap.className = `q-limit-badge${selCount >= q.maxSelect ? ' full' : ''}`;
+      cap.textContent = `${selCount} / ${q.maxSelect} máx.`;
+      top.appendChild(cap);
+    }
+
+    card.appendChild(top);
+
+    const promptEl = document.createElement('h3');
+    promptEl.className = 'q-prompt';
+    promptEl.textContent = q.prompt;
+    card.appendChild(promptEl);
+
+    if (q.helper) {
+      const helperEl = document.createElement('p');
+      helperEl.className = 'q-helper';
+      helperEl.textContent = q.helper;
+      card.appendChild(helperEl);
+    }
+
+    // Body controls by type
+    if (q.type === 'brandIdentity') {
+      const brandWrap = document.createElement('div');
+      brandWrap.className = 'field-block';
+      const brandLbl = document.createElement('label');
+      brandLbl.className = 'field-label';
+      brandLbl.setAttribute('for', `q-${q.id}-brand`);
+      brandLbl.textContent = 'Nombre de tu marca o marca personal';
+      const brandInput = document.createElement('input');
+      brandInput.type = 'text';
+      brandInput.id = `q-${q.id}-brand`;
+      brandInput.className = 'f-input';
+      brandInput.placeholder = q.brandPlaceholder;
+      brandInput.value = a.brandName || '';
+      brandInput.addEventListener('input', () => {
+        a.brandName = brandInput.value;
+        onAnswerMutated();
+      });
+      brandWrap.appendChild(brandLbl);
+      brandWrap.appendChild(brandInput);
+      card.appendChild(brandWrap);
+
+      const typeLbl = document.createElement('span');
+      typeLbl.className = 'field-label';
+      typeLbl.style.marginTop = '1rem';
+      typeLbl.textContent = 'Tipo de marca (selecciona solo una opción)';
+      card.appendChild(typeLbl);
+
+      const grid = document.createElement('div');
+      grid.className = 'options-grid';
+
+      const mixtaWrap = document.createElement('div');
+      mixtaWrap.className = `inline-other${a.selected === q.mixtaTrigger ? ' visible' : ''}`;
+      const mixtaInput = document.createElement('input');
+      mixtaInput.type = 'text';
+      mixtaInput.className = 'f-input';
+      mixtaInput.placeholder = q.mixtaPlaceholder;
+      mixtaInput.value = a.mixtaText || '';
+      mixtaInput.addEventListener('input', () => {
+        a.mixtaText = mixtaInput.value;
+        onAnswerMutated();
+      });
+      mixtaWrap.appendChild(mixtaInput);
+
+      q.options.forEach(opt => {
+        const { lbl, input } = createPill(opt, 'radio', `q-${q.id}-type`, a.selected === opt);
+        input.addEventListener('change', () => {
+          a.selected = opt;
+          refreshPillsUI(grid, true);
+          mixtaWrap.classList.toggle('visible', opt === q.mixtaTrigger);
+          if (opt === q.mixtaTrigger) mixtaInput.focus();
+          onAnswerMutated();
+        });
+        grid.appendChild(lbl);
+      });
+      card.appendChild(grid);
+      card.appendChild(mixtaWrap);
+    }
+
+    else if (q.type === 'textarea') {
+      const ta = document.createElement('textarea');
+      ta.className = 'f-textarea';
+      ta.placeholder = q.placeholder || 'Escribe tu respuesta...';
+      ta.value = a.text || '';
+      ta.addEventListener('input', () => {
+        a.text = ta.value;
+        onAnswerMutated();
+      });
+      card.appendChild(ta);
+    }
+
+    else if (q.type === 'textareaWithToggle') {
+      const ta = document.createElement('textarea');
+      ta.className = 'f-textarea';
+      ta.placeholder = q.placeholder || 'Escribe tu respuesta...';
+      ta.value = a.text || '';
+      ta.addEventListener('input', () => {
+        a.text = ta.value;
+        onAnswerMutated();
+      });
+      card.appendChild(ta);
+
+      const toggleRow = document.createElement('div');
+      toggleRow.style.marginTop = '0.75rem';
+      const { lbl, input } = createPill(q.toggleLabel, 'checkbox', `q-${q.id}-en`, Boolean(a.english));
+      input.addEventListener('change', () => {
+        a.english = input.checked;
+        refreshPillsUI(toggleRow, false);
+        onAnswerMutated();
+      });
+      toggleRow.appendChild(lbl);
+      card.appendChild(toggleRow);
+    }
+
+    else if (q.type === 'singleWithText') {
+      const grid = document.createElement('div');
+      grid.className = 'options-grid';
+
+      let otherWrap = null;
+      let otherInput = null;
+      if (q.otherOption) {
+        otherWrap = document.createElement('div');
+        otherWrap.className = `inline-other${a.selected === q.otherOption ? ' visible' : ''}`;
+        otherInput = document.createElement('input');
+        otherInput.type = 'text';
+        otherInput.className = 'f-input';
+        otherInput.placeholder = q.otherPlaceholder || 'Especifica...';
+        otherInput.value = a.otherText || '';
+        otherInput.addEventListener('input', () => {
+          a.otherText = otherInput.value;
+          onAnswerMutated();
+        });
+        otherWrap.appendChild(otherInput);
+      }
+
+      q.options.forEach(opt => {
+        const { lbl, input } = createPill(opt, 'radio', `q-${q.id}-radio`, a.selected === opt);
+        input.addEventListener('change', () => {
+          a.selected = opt;
+          refreshPillsUI(grid, true);
+          if (otherWrap) {
+            otherWrap.classList.toggle('visible', opt === q.otherOption);
+            if (opt === q.otherOption) otherInput.focus();
+          }
+          onAnswerMutated();
+        });
+        grid.appendChild(lbl);
+      });
+      card.appendChild(grid);
+      if (otherWrap) card.appendChild(otherWrap);
+
+      const fieldWrap = document.createElement('div');
+      fieldWrap.className = 'field-block';
+      const lbl = document.createElement('label');
+      lbl.className = 'field-label';
+      lbl.textContent = q.textLabel || 'Detalle adicional';
+      const ctrl = q.multiline ? document.createElement('textarea') : document.createElement('input');
+      if (!q.multiline) ctrl.type = 'text';
+      ctrl.className = q.multiline ? 'f-textarea' : 'f-input';
+      ctrl.placeholder = q.textPlaceholder || '';
+      ctrl.value = a.text || '';
+      ctrl.addEventListener('input', () => {
+        a.text = ctrl.value;
+        onAnswerMutated();
+      });
+      fieldWrap.appendChild(lbl);
+      fieldWrap.appendChild(ctrl);
+      card.appendChild(fieldWrap);
+    }
+
+    else if (q.type === 'multiWithText') {
+      if (!Array.isArray(a.selected)) a.selected = [];
+      const grid = document.createElement('div');
+      grid.className = 'options-grid';
+
+      const notice = document.createElement('div');
+      notice.className = 'limit-notice';
+      notice.textContent = `Puedes elegir hasta ${q.maxSelect} opciones. Desmarca una si deseas cambiarla.`;
+
+      let otherWrap = null;
+      let otherInput = null;
+      if (q.otherOption) {
+        otherWrap = document.createElement('div');
+        otherWrap.className = `inline-other${a.selected.includes(q.otherOption) ? ' visible' : ''}`;
+        otherInput = document.createElement('input');
+        otherInput.type = 'text';
+        otherInput.className = 'f-input';
+        otherInput.placeholder = q.otherPlaceholder || 'Especifica...';
+        otherInput.value = a.otherText || '';
+        otherInput.addEventListener('input', () => {
+          a.otherText = otherInput.value;
+          onAnswerMutated();
+        });
+        otherWrap.appendChild(otherInput);
+      }
+
+      q.options.forEach(opt => {
+        const isChecked = a.selected.includes(opt);
+        const { lbl, input } = createPill(opt, 'checkbox', `q-${q.id}-chk`, isChecked);
+        input.addEventListener('change', () => {
+          if (input.checked) {
+            if (q.maxSelect && a.selected.length >= q.maxSelect) {
+              input.checked = false;
+              notice.classList.add('visible');
+              return;
+            }
+            if (!a.selected.includes(opt)) a.selected.push(opt);
+          } else {
+            a.selected = a.selected.filter(x => x !== opt);
+            notice.classList.remove('visible');
+          }
+          refreshPillsUI(grid, false);
+          if (q.maxSelect) {
+            const badge = card.querySelector('.q-limit-badge');
+            if (badge) {
+              badge.textContent = `${a.selected.length} / ${q.maxSelect} máx.`;
+              badge.classList.toggle('full', a.selected.length >= q.maxSelect);
+            }
+          }
+          if (otherWrap) {
+            const hasOther = a.selected.includes(q.otherOption);
+            otherWrap.classList.toggle('visible', hasOther);
+            if (hasOther && opt === q.otherOption) otherInput.focus();
+          }
+          onAnswerMutated();
+        });
+        grid.appendChild(lbl);
+      });
+
+      card.appendChild(grid);
+      if (q.maxSelect) card.appendChild(notice);
+      if (otherWrap) card.appendChild(otherWrap);
+
+      const fieldWrap = document.createElement('div');
+      fieldWrap.className = 'field-block';
+      const lbl = document.createElement('label');
+      lbl.className = 'field-label';
+      lbl.textContent = q.textLabel || 'Detalle adicional';
+      const ctrl = q.multiline ? document.createElement('textarea') : document.createElement('input');
+      if (!q.multiline) ctrl.type = 'text';
+      ctrl.className = q.multiline ? 'f-textarea' : 'f-input';
+      ctrl.placeholder = q.textPlaceholder || '';
+      ctrl.value = a.text || '';
+      ctrl.addEventListener('input', () => {
+        a.text = ctrl.value;
+        onAnswerMutated();
+      });
+      fieldWrap.appendChild(lbl);
+      fieldWrap.appendChild(ctrl);
+      card.appendChild(fieldWrap);
+    }
+
+    else if (q.type === 'sentenceBuilder') {
+      const box = document.createElement('div');
+      box.className = 'sentence-builder';
+
+      const grid = document.createElement('div');
+      grid.className = 'sentence-grid';
+
+      const fields = [
+        { key: 'who', label: '1. ¿A quién ayudas? (“ayuda a…”)', ph: 'ej. adultos que nunca entrenaron' },
+        { key: 'goal', label: '2. ¿Qué logran? (“a lograr…”)', ph: 'ej. ganar fuerza y energía' },
+        { key: 'without', label: '3. ¿Qué evitan? (“sin…”)', ph: 'ej. lesionarse ni sentirse fuera de lugar' },
+        { key: 'through', label: '4. ¿Cómo lo logran? (“mediante…”)', ph: 'ej. clases guiadas paso a paso' }
+      ];
+
+      const preview = document.createElement('div');
+      preview.className = 'sentence-preview';
+      const renderPreview = () => {
+        const w = hasNonEmpty(a.who) ? `<strong>${escapeHtml(a.who.trim())}</strong>` : '<span class="placeholder-word">______</span>';
+        const g = hasNonEmpty(a.goal) ? `<strong>${escapeHtml(a.goal.trim())}</strong>` : '<span class="placeholder-word">______</span>';
+        const wo = hasNonEmpty(a.without) ? `<strong>${escapeHtml(a.without.trim())}</strong>` : '<span class="placeholder-word">______</span>';
+        const th = hasNonEmpty(a.through) ? `<strong>${escapeHtml(a.through.trim())}</strong>` : '<span class="placeholder-word">______</span>';
+        preview.innerHTML = `Mi marca ayuda a ${w} a lograr ${g} sin ${wo} mediante ${th}.`;
+      };
+
+      fields.forEach(f => {
+        const fw = document.createElement('div');
+        const fl = document.createElement('label');
+        fl.className = 'field-label';
+        fl.textContent = f.label;
+        const fi = document.createElement('input');
+        fi.type = 'text';
+        fi.className = 'f-input';
+        fi.placeholder = f.ph;
+        fi.value = a[f.key] || '';
+        fi.addEventListener('input', () => {
+          a[f.key] = fi.value;
+          renderPreview();
+          onAnswerMutated();
+        });
+        fw.appendChild(fl);
+        fw.appendChild(fi);
+        grid.appendChild(fw);
+      });
+
+      renderPreview();
+      box.appendChild(grid);
+      box.appendChild(preview);
+      card.appendChild(box);
+    }
+
+    else if (q.type === 'toneStyle') {
+      const subgrid = document.createElement('div');
+      subgrid.className = 'subgroups-grid';
+
+      q.groups.forEach(grp => {
+        const box = document.createElement('div');
+        box.className = 'subgroup-box';
+        const title = document.createElement('div');
+        title.className = 'subgroup-title';
+        title.textContent = grp.label;
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'subgroup-options';
+
+        grp.options.forEach(opt => {
+          const { lbl, input } = createPill(opt, 'radio', `q-${q.id}-${grp.key}`, a[grp.key] === opt);
+          input.addEventListener('change', () => {
+            a[grp.key] = opt;
+            refreshPillsUI(optsWrap, true);
+            onAnswerMutated();
+          });
+          optsWrap.appendChild(lbl);
+        });
+
+        box.appendChild(title);
+        box.appendChild(optsWrap);
+        subgrid.appendChild(box);
+      });
+      card.appendChild(subgrid);
+    }
+
+    else if (q.type === 'twoColumnOpen') {
+      const wrap = document.createElement('div');
+      wrap.className = 'two-col-fields';
+
+      [
+        { key: 'left', label: q.leftLabel, ph: q.leftPlaceholder },
+        { key: 'right', label: q.rightLabel, ph: q.rightPlaceholder }
+      ].forEach(col => {
+        const fw = document.createElement('div');
+        const fl = document.createElement('label');
+        fl.className = 'field-label';
+        fl.textContent = col.label;
+        const ta = document.createElement('textarea');
+        ta.className = 'f-textarea';
+        ta.placeholder = col.ph;
+        ta.value = a[col.key] || '';
+        ta.addEventListener('input', () => {
+          a[col.key] = ta.value;
+          onAnswerMutated();
+        });
+        fw.appendChild(fl);
+        fw.appendChild(ta);
+        wrap.appendChild(fw);
+      });
+      card.appendChild(wrap);
+    }
+
+    else if (q.type === 'metricsAndRecords') {
+      if (!Array.isArray(a.numbers)) a.numbers = [];
+      if (!Array.isArray(a.records)) a.records = [];
+
+      const subgrid = document.createElement('div');
+      subgrid.className = 'subgroups-grid cols-1';
+
+      const makeMultiGroup = (titleText, opts, stateKey) => {
+        const box = document.createElement('div');
+        box.className = 'subgroup-box';
+        const title = document.createElement('div');
+        title.className = 'subgroup-title';
+        title.textContent = titleText;
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'subgroup-options';
+
+        opts.forEach(opt => {
+          const isChecked = a[stateKey].includes(opt);
+          const { lbl, input } = createPill(opt, 'checkbox', `q-${q.id}-${stateKey}`, isChecked);
+          input.addEventListener('change', () => {
+            if (input.checked) {
+              if (!a[stateKey].includes(opt)) a[stateKey].push(opt);
+            } else {
+              a[stateKey] = a[stateKey].filter(x => x !== opt);
+            }
+            refreshPillsUI(optsWrap, false);
+            onAnswerMutated();
+          });
+          optsWrap.appendChild(lbl);
+        });
+        box.appendChild(title);
+        box.appendChild(optsWrap);
+        subgrid.appendChild(box);
+      };
+
+      makeMultiGroup('Números que conoces', q.numbersOptions, 'numbers');
+      makeMultiGroup('Registros que llevas', q.recordsOptions, 'records');
+      card.appendChild(subgrid);
+
+      const fieldWrap = document.createElement('div');
+      fieldWrap.className = 'field-block';
+      const lbl = document.createElement('label');
+      lbl.className = 'field-label';
+      lbl.textContent = q.textLabel;
+      const ta = document.createElement('textarea');
+      ta.className = 'f-textarea';
+      ta.placeholder = q.textPlaceholder;
+      ta.value = a.text || '';
+      ta.addEventListener('input', () => {
+        a.text = ta.value;
+        onAnswerMutated();
+      });
+      fieldWrap.appendChild(lbl);
+      fieldWrap.appendChild(ta);
+      card.appendChild(fieldWrap);
+    }
+
+    if (q.examples) {
+      const ex = document.createElement('div');
+      ex.className = 'examples-box';
+      ex.innerHTML = `<span class="examples-label">Ejemplos de referencia</span>${escapeHtml(q.examples)}`;
+      card.appendChild(ex);
+    }
+
+    return card;
+  }
+
+  function buildSummaryMarkdown() {
+    const a11 = state.answers['1.1'] || {};
+    const brandName = (a11.brandName || '').trim() || 'Sin especificar';
+    const brandType = (a11.selected || '').trim() || 'Sin especificar';
+    const now = new Date().toLocaleDateString('es-BO', { year: 'numeric', month: 'long', day: 'numeric' });
+    const lines = [
+      `# Banco de Preguntas de Marca — ${brandName}`,
+      `Formato: TLD · Studio × True Exp | Fecha: ${now}`,
+      `Tipo de marca: ${brandType}${a11.selected === 'Mixta' && a11.mixtaText ? ' (' + a11.mixtaText.trim() + ')' : ''}`,
+      ''
+    ];
+
+    BLOCKS.forEach(block => {
+      lines.push(`## Bloque ${block.id}. ${block.title}`);
+      block.questions.forEach(q => {
+        const ans = formatAnswerText(q);
+        const star = q.essential ? ' ★' : '';
+        lines.push(`### ${q.id}${star} ${q.prompt}`);
+        lines.push(ans || '_Sin responder_');
+        lines.push('');
+      });
+    });
+
+    return lines.join('\n');
+  }
+
+  function buildBlockSummary(block) {
+    const rows = block.questions.map(q => {
+      const ans = formatAnswerText(q);
+      return `[${q.id}${q.essential ? ' ★' : ''}] ${q.prompt}\n${ans || '(Sin responder)'}`;
+    });
+    return rows.join('\n\n');
+  }
+
+  function renderPrintDocument() {
+    const a11 = state.answers['1.1'] || {};
+    const brandName = (a11.brandName || '').trim() || 'Diagnóstico de Marca';
+    const printEl = document.getElementById('printDocument');
+    const now = new Date().toLocaleDateString('es-BO', { year: 'numeric', month: 'long', day: 'numeric' });
+
+    const blocksHtml = BLOCKS.map(block => {
+      const qHtml = block.questions.map(q => {
+        const ans = formatAnswerText(q);
+        return `
+          <div class="print-qa">
+            <div class="print-q">${escapeHtml(q.id)}${q.essential ? ' ★' : ''} — ${escapeHtml(q.prompt)}</div>
+            <div class="print-a${ans ? '' : ' empty'}">${escapeHtml(ans || 'Sin responder')}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <section class="print-block">
+          <h2 class="print-block-title">Bloque ${block.id}. ${escapeHtml(block.title)}</h2>
+          ${qHtml}
+        </section>
+      `;
+    }).join('');
+
+    printEl.innerHTML = `
+      <header class="print-header">
+        <div class="print-brands">
+          <span class="logo-tld">TLD</span><span class="logo-dot"></span><span class="logo-sub">Studio</span>
+          <span class="lockup-x">×</span>
+          <img src="../img/true-exp-logo.svg" alt="True Exp" style="height:20px;width:auto;">
+        </div>
+        <div class="print-meta">
+          <strong>Módulo A · Diagnóstico de Marca</strong><br>
+          ${escapeHtml(now)}
+        </div>
+      </header>
+      <h1 class="print-title">${escapeHtml(brandName)}</h1>
+      <p class="print-subtitle">Respuestas al Banco de Preguntas de Marca · TLD · Studio × True Exp</p>
+      ${blocksHtml}
+    `;
+  }
+
+  function handlePrintPDF() {
+    renderPrintDocument();
+    window.print();
+  }
+
+  function renderSummaryPanel(panel) {
+    const allAnswered = ALL_QUESTIONS.filter(isQuestionAnswered).length;
+    const essAnswered = ESSENTIAL_QUESTIONS.filter(isQuestionAnswered).length;
+    const missingEssentials = ESSENTIAL_QUESTIONS.filter(q => !isQuestionAnswered(q));
+    const a11 = state.answers['1.1'] || {};
+    const hasBrandName = hasNonEmpty(a11.brandName);
+
+    panel.innerHTML = `
+      <div class="block-header">
+        <div class="block-kicker">Paso final · Revisión</div>
+        <h2 class="block-title">Resumen y envío</h2>
+        <p class="block-desc">Revisa tu avance, envía tus respuestas directamente o descarga una copia en PDF o documento de texto.</p>
+      </div>
+
+      <div class="summary-stats">
+        <div class="summary-stat">
+          <div class="summary-stat-val">${allAnswered} <span style="font-size:1rem;color:var(--muted)">/ ${ALL_QUESTIONS.length}</span></div>
+          <div class="summary-stat-lbl">Preguntas totales</div>
+        </div>
+        <div class="summary-stat">
+          <div class="summary-stat-val amber">${essAnswered} <span style="font-size:1rem;color:var(--muted)">/ ${ESSENTIAL_QUESTIONS.length}</span></div>
+          <div class="summary-stat-lbl">Esenciales ★</div>
+        </div>
+        <div class="summary-stat">
+          <div class="summary-stat-val">${Math.round((allAnswered / ALL_QUESTIONS.length) * 100)}%</div>
+          <div class="summary-stat-lbl">Avance total</div>
+        </div>
+      </div>
+
+      ${missingEssentials.length > 0 ? `
+        <div class="summary-card">
+          <h3>Preguntas esenciales pendientes (${missingEssentials.length})</h3>
+          <p>Puedes enviar el diagnóstico tal como está o completar primero las preguntas marcadas con estrella haciendo clic en cualquiera:</p>
+          <div class="missing-list" id="missingList"></div>
+        </div>
+      ` : `
+        <div class="summary-card" style="border-left: 3px solid var(--amber);">
+          <h3>Todas las preguntas esenciales completas</h3>
+          <p style="margin-bottom:0">Ya contamos con toda la información esencial de tu marca para trabajar con claridad.</p>
+        </div>
+      `}
+
+      <div class="summary-card">
+        <h3>Enviar respuestas al equipo</h3>
+        <p>Al enviar, recibiremos todas tus respuestas ordenadas por bloque para comenzar el análisis de tu marca.</p>
+        <div class="two-col-fields">
+          <div>
+            <label class="field-label" for="confirmEmail">Tu correo (para enviarte copia o confirmación)</label>
+            <input type="email" id="confirmEmail" class="f-input" placeholder="tu@correo.com" value="${escapeHtml(state.contactEmail || '')}">
+          </div>
+          <div>
+            <label class="field-label" for="confirmPhone">Tu WhatsApp (opcional)</label>
+            <input type="text" id="confirmPhone" class="f-input" placeholder="+591 ..." value="${escapeHtml(state.contactPhone || '')}">
+          </div>
+        </div>
+
+        ${!hasBrandName ? `
+          <p style="margin-top:0.85rem;color:var(--amber-dk);font-size:0.82rem;margin-bottom:0;">
+            Nota: Completa al menos el nombre de tu marca en la <strong>Pregunta 1.1</strong> antes de enviar.
+          </p>
+        ` : ''}
+
+        <div class="actions-row">
+          <button type="button" class="btn-primary" id="btnSubmitForm">
+            Enviar diagnóstico
+            ${ARROW_R}
+          </button>
+          <button type="button" class="btn-secondary" id="btnPrintSummary">Guardar / Imprimir PDF</button>
+          <button type="button" class="btn-secondary" id="btnDownloadMd">Descargar resumen (.md)</button>
+          <button type="button" class="btn-secondary" id="btnCopySummary">Copiar texto</button>
+          <a class="btn-secondary" id="btnWhatsAppShare" target="_blank" rel="noopener">Avisar por WhatsApp</a>
+        </div>
+
+        <div class="feedback-banner" id="submitFeedback"></div>
+      </div>
+
+      <div class="block-nav">
+        <button type="button" class="btn-secondary" id="btnBackTo10">${ARROW_L} Volver al Bloque 10</button>
+        <span></span>
+      </div>
+    `;
+
+    // Bind missing jump chips
+    const missingList = document.getElementById('missingList');
+    if (missingList) {
+      missingEssentials.forEach(q => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'missing-chip';
+        chip.textContent = `${q.id} ★ · ${q.prompt.slice(0, 38)}${q.prompt.length > 38 ? '…' : ''}`;
+        chip.addEventListener('click', () => {
+          goToStep(q.blockId, q.id);
+        });
+        missingList.appendChild(chip);
+      });
+    }
+
+    const emailInput = document.getElementById('confirmEmail');
+    const phoneInput = document.getElementById('confirmPhone');
+    emailInput.addEventListener('input', () => { state.contactEmail = emailInput.value; persistState(); });
+    phoneInput.addEventListener('input', () => { state.contactPhone = phoneInput.value; persistState(); });
+
+    const waBtn = document.getElementById('btnWhatsAppShare');
+    const brandLabel = (a11.brandName || '').trim() || 'mi marca';
+    waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hola, acabo de completar el Banco de Preguntas de Marca para "${brandLabel}" (TLD · Studio × True Exp).`)}`;
+
+    document.getElementById('btnPrintSummary').addEventListener('click', handlePrintPDF);
+
+    document.getElementById('btnDownloadMd').addEventListener('click', () => {
+      const md = buildSummaryMarkdown();
+      const slug = brandLabel.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'marca';
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `diagnostico-marca-${slug}.md`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    const copyBtn = document.getElementById('btnCopySummary');
+    copyBtn.addEventListener('click', async () => {
+      const md = buildSummaryMarkdown();
+      try {
+        await navigator.clipboard.writeText(md);
+        copyBtn.textContent = 'Texto copiado';
+        setTimeout(() => { copyBtn.textContent = 'Copiar texto'; }, 2200);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = md;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        copyBtn.textContent = 'Texto copiado';
+        setTimeout(() => { copyBtn.textContent = 'Copiar texto'; }, 2200);
+      }
+    });
+
+    document.getElementById('btnBackTo10').addEventListener('click', () => goToStep(10));
+
+    const submitBtn = document.getElementById('btnSubmitForm');
+    const feedback = document.getElementById('submitFeedback');
+
+    submitBtn.addEventListener('click', async () => {
+      const brand = ((state.answers['1.1'] || {}).brandName || '').trim();
+      if (!brand) {
+        feedback.className = 'feedback-banner error visible';
+        feedback.innerHTML = 'Antes de enviar, indica al menos el nombre de tu marca en la <strong>Pregunta 1.1</strong>. <button type="button" class="missing-chip" id="jumpTo11" style="margin-left:6px">Ir a 1.1</button>';
+        document.getElementById('jumpTo11').addEventListener('click', () => goToStep(1, '1.1'));
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+      feedback.className = 'feedback-banner';
+
+      const fd = new FormData();
+      fd.append('_subject', `Diagnóstico de Marca — ${brand} (TLD · Studio × True Exp)`);
+      if (hasNonEmpty(state.contactEmail)) fd.append('_replyto', state.contactEmail.trim());
+      fd.append('marca', brand);
+      fd.append('tipo_marca', ((state.answers['1.1'] || {}).selected || 'Sin especificar'));
+      fd.append('correo_contacto', (state.contactEmail || '').trim() || 'No indicado');
+      fd.append('whatsapp_contacto', (state.contactPhone || '').trim() || 'No indicado');
+      fd.append('progreso', `${allAnswered}/${ALL_QUESTIONS.length} totales (${essAnswered}/${ESSENTIAL_QUESTIONS.length} esenciales)`);
+
+      BLOCKS.forEach(b => {
+        const key = `bloque_${String(b.id).padStart(2, '0')}_${b.shortTitle.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`;
+        fd.append(key, buildBlockSummary(b));
+      });
+
+      let ok = false;
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          body: fd,
+          headers: { 'Accept': 'application/json' }
+        });
+        ok = res.ok;
+      } catch {
+        ok = false;
+      }
+
+      if (SHEETS_WEBHOOK_URL) {
+        try {
+          await fetch(SHEETS_WEBHOOK_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+              brand,
+              contactEmail: state.contactEmail,
+              contactPhone: state.contactPhone,
+              answers: state.answers,
+              markdown: buildSummaryMarkdown()
+            })
+          });
+        } catch {}
+      }
+
+      if (ok) {
+        state.submittedAt = new Date().toISOString();
+        persistState(true);
+        feedback.className = 'feedback-banner visible';
+        feedback.innerHTML = '<strong>Listo, diagnóstico enviado.</strong> Recibimos tus respuestas correctamente. Si deseas, también puedes guardar una copia en PDF o avisarnos por WhatsApp.';
+      } else {
+        feedback.className = 'feedback-banner error visible';
+        feedback.innerHTML = 'No se pudo completar el envío automático en este momento (puede deberse a conexión o bloqueo de red). Tu borrador sigue guardado aquí: puedes <strong>descargar el resumen (.md)</strong>, guardarlo como <strong>PDF</strong> o enviarlo por <strong>WhatsApp</strong>.';
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = `Enviar diagnóstico ${ARROW_R}`;
+    });
+  }
+
+  function renderCurrentPanel(focusQid = null) {
+    const panel = document.getElementById('blockPanel');
+    panel.innerHTML = '';
+
+    if (state.currentStep === 11) {
+      renderSummaryPanel(panel);
+      return;
+    }
+
+    const block = BLOCKS.find(b => b.id === state.currentStep) || BLOCKS[0];
+    const visibleQs = getBlockVisibleQuestions(block);
+
+    const header = document.createElement('div');
+    header.className = 'block-header';
+    header.innerHTML = `
+      <div class="block-kicker">Bloque ${String(block.id).padStart(2, '0')} de 10</div>
+      <h2 class="block-title">${escapeHtml(block.title)}</h2>
+      <p class="block-desc">${escapeHtml(block.desc)}</p>
+    `;
+    panel.appendChild(header);
+
+    if (visibleQs.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'essential-empty-card';
+      empty.innerHTML = `
+        <p>Este bloque contiene preguntas complementarias y ninguna marcada como esencial ★.</p>
+        <button type="button" class="btn-secondary" id="btnShowBlockAll">Ver todas las preguntas (52)</button>
+      `;
+      panel.appendChild(empty);
+      empty.querySelector('#btnShowBlockAll').addEventListener('click', () => {
+        state.mode = 'all';
+        persistState(true);
+        updateProgressUI();
+        renderNavs();
+        renderCurrentPanel();
+      });
+    } else {
+      const list = document.createElement('div');
+      list.className = 'questions-list';
+      visibleQs.forEach(q => list.appendChild(renderQuestionCard(q)));
+      panel.appendChild(list);
+    }
+
+    // Bottom navigation
+    const nav = document.createElement('div');
+    nav.className = 'block-nav';
+
+    if (block.id > 1) {
+      const prev = document.createElement('button');
+      prev.type = 'button';
+      prev.className = 'btn-secondary';
+      prev.innerHTML = `${ARROW_L} Bloque ${block.id - 1}`;
+      prev.addEventListener('click', () => goToStep(block.id - 1));
+      nav.appendChild(prev);
+    } else {
+      nav.appendChild(document.createElement('span'));
+    }
+
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'btn-primary';
+    if (block.id < 10) {
+      next.innerHTML = `Siguiente: Bloque ${block.id + 1} ${ARROW_R}`;
+      next.addEventListener('click', () => goToStep(block.id + 1));
+    } else {
+      next.innerHTML = `Revisar y enviar ${ARROW_R}`;
+      next.addEventListener('click', () => goToStep(11));
+    }
+    nav.appendChild(next);
+    panel.appendChild(nav);
+
+    if (focusQid) {
+      const targetCard = panel.querySelector(`[data-qid="${focusQid}"]`);
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const focusable = targetCard.querySelector('input, textarea');
+        if (focusable) focusable.focus();
+      }
+    }
+  }
+
+  function onAnswerMutated() {
+    persistState();
+    updateProgressUI();
+    renderNavs();
+  }
+
+  function goToStep(step, focusQid = null) {
+    state.currentStep = step;
+    persistState(true);
+    updateProgressUI();
+    renderNavs();
+    renderCurrentPanel(focusQid);
+    if (!focusQid) {
+      const panelTop = document.querySelector('.workspace');
+      if (panelTop) {
+        const y = Math.max(0, panelTop.getBoundingClientRect().top + window.scrollY - 90);
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+  }
+
+  // Global controls
+  document.getElementById('btnModeAll').addEventListener('click', () => {
+    if (state.mode === 'all') return;
+    state.mode = 'all';
+    persistState(true);
+    updateProgressUI();
+    renderNavs();
+    renderCurrentPanel();
+  });
+
+  document.getElementById('btnModeEss').addEventListener('click', () => {
+    if (state.mode === 'essential') return;
+    state.mode = 'essential';
+    persistState(true);
+    updateProgressUI();
+    renderNavs();
+    renderCurrentPanel();
+  });
+
+  document.getElementById('btnPrintSidebar').addEventListener('click', handlePrintPDF);
+
+  document.getElementById('btnResetDraft').addEventListener('click', () => {
+    if (!confirm('¿Seguro que quieres borrar todas las respuestas guardadas en este navegador y empezar de cero?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    state = defaultState();
+    updateProgressUI();
+    renderNavs();
+    renderCurrentPanel();
+  });
+
+  // Expose helper for diagnostics/print hook if needed
+  window.__TLD_BRAND_FORM__ = {
+    getBlocksCount: () => BLOCKS.length,
+    getQuestionsCount: () => ALL_QUESTIONS.length,
+    getEssentialsCount: () => ESSENTIAL_QUESTIONS.length,
+    buildSummaryMarkdown
+  };
+
+  // Init
+  updateProgressUI();
+  renderNavs();
+  renderCurrentPanel();
+})();
+</script>
+</body>
+</html>
