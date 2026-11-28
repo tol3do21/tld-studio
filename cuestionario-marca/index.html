@@ -111,12 +111,14 @@
       text-decoration: none;
       padding: 0.2rem 0;
       transition: opacity 0.2s;
+      flex-shrink: 0;
     }
     .partner-link:hover { opacity: 0.75; }
     .partner-logo {
-      height: 24px;
-      width: auto;
+      height: 22px;
+      width: 98px;
       display: block;
+      flex-shrink: 0;
     }
 
     .topbar-controls {
@@ -257,49 +259,197 @@
       color: var(--text);
     }
     .intro-legend svg { color: var(--amber); flex-shrink: 0; }
-
-    /* ── MOBILE STEPPER ── */
-    .mobile-stepper {
+    .intro-mobile-toggle {
       display: none;
+      margin-top: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0.75rem 1rem;
-      position: sticky;
-      top: 63px;
-      z-index: 150;
-    }
-    .mobile-pills {
-      display: flex;
-      gap: 0.45rem;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 2px;
-    }
-    .mobile-pills::-webkit-scrollbar { display: none; }
-    .mobile-pill {
       border: 1px solid var(--border);
-      background: var(--white);
-      color: var(--text-light);
+      padding: 0.58rem 0.85rem;
       font-family: var(--sans);
-      font-size: 0.72rem;
-      font-weight: 500;
-      padding: 0.42rem 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text);
       cursor: pointer;
-      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .intro-mobile-toggle-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+    .intro-mobile-toggle-left svg { color: var(--amber); flex-shrink: 0; }
+    .intro-mobile-toggle-right {
+      color: var(--amber-dk);
+      font-weight: 600;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       flex-shrink: 0;
+    }
+
+    /* ── MOBILE STICKY NAV & DRAWER ── */
+    .mobile-sticky-nav {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 180;
+      background: rgba(250, 250, 248, 0.98);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-sticky-inner {
+      display: grid;
+      grid-template-columns: 42px 1fr 42px;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.75rem;
+    }
+    .mobile-nav-arrow {
+      height: 40px;
+      width: 42px;
+      border: 1px solid var(--border);
+      background: var(--pure);
+      color: var(--black);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .mobile-nav-arrow:active:not(:disabled) { background: var(--surface); }
+    .mobile-nav-arrow:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .mobile-block-trigger {
+      height: 40px;
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--pure);
+      color: var(--black);
+      padding: 0 0.75rem;
+      font-family: var(--sans);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-align: left;
+    }
+    .mobile-block-trigger:active { background: var(--surface); }
+    .mbt-text {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .mbt-step {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--amber-dk);
+      flex-shrink: 0;
+    }
+    .mbt-name {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--black);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mbt-right {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
+      flex-shrink: 0;
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 500;
     }
-    .mobile-pill.active {
-      background: var(--black);
-      border-color: var(--black);
-      color: var(--white);
+    .mobile-progress-track {
+      width: 100%;
+      height: 2.5px;
+      background: var(--border);
+      overflow: hidden;
     }
-    .mobile-pill.complete:not(.active) {
-      border-color: var(--amber);
+    .mobile-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--amber);
+      transition: width 0.35s ease;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: rgba(12, 12, 11, 0.48);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 82svh;
+      background: var(--white);
+      border-top: 2px solid var(--black);
+      display: flex;
+      flex-direction: column;
+      transform: translateY(16px);
+      transition: transform 0.22s ease;
+    }
+    .drawer-backdrop.open .drawer-sheet { transform: translateY(0); }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--pure);
+    }
+    .drawer-title {
+      font-family: var(--serif);
+      font-size: 1.2rem;
       color: var(--black);
+    }
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--black);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .drawer-body {
+      overflow-y: auto;
+      padding: 0.75rem 1rem calc(1.15rem + env(safe-area-inset-bottom, 0px));
+      -webkit-overflow-scrolling: touch;
+    }
+    .drawer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
     }
 
     /* ── WORKSPACE LAYOUT ── */
@@ -563,20 +713,26 @@
       display: flex;
       align-items: center;
       gap: 0.65rem;
-      padding: 0.68rem 0.85rem;
+      padding: 0.72rem 0.9rem;
+      min-height: 44px;
       border: 1px solid var(--border);
       background: var(--white);
       cursor: pointer;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--text);
       line-height: 1.3;
       transition: border-color 0.16s, background 0.16s;
       user-select: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
-    .opt-pill:hover {
-      border-color: var(--border-dk);
-      background: var(--surface);
+    @media (hover: hover) {
+      .opt-pill:hover {
+        border-color: var(--border-dk);
+        background: var(--surface);
+      }
     }
+    .opt-pill:active { background: var(--surface); }
     .opt-pill.selected {
       border-color: var(--black);
       background: var(--surface);
@@ -825,6 +981,26 @@
       margin-bottom: 1.15rem;
     }
 
+    .missing-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .missing-header h3 { margin-bottom: 0; }
+    .missing-toggle-btn {
+      border: 1px solid var(--border-dk);
+      background: var(--white);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.42rem 0.75rem;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .missing-body.collapsed { display: none; }
     .missing-list {
       display: flex;
       flex-wrap: wrap;
@@ -980,34 +1156,56 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 980px) {
-      .topbar-inner { padding: 0.85rem 1.25rem; }
-      .intro-inner { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem 1.25rem 1.75rem; }
-      .workspace { grid-template-columns: 1fr; padding: 1.5rem 1.25rem 4rem; gap: 1.5rem; }
+      .topbar { position: static; }
+      .topbar .progress-track { display: none; }
+      .topbar-inner { padding: 0.75rem 1.25rem; gap: 0.85rem; }
+      .brand-lockup { flex-wrap: nowrap; gap: 0.65rem; }
+      .partner-logo { height: 20px; width: 89px; }
+      .intro-inner { grid-template-columns: 1fr; gap: 0.85rem; padding: 1.2rem 1.25rem 1rem; }
+      .eyebrow { margin-bottom: 0.5rem; font-size: 0.63rem; }
+      .intro-title { font-size: clamp(1.6rem, 5.8vw, 2.25rem); line-height: 1.08; }
+      .intro-mobile-toggle { display: flex; }
+      .intro-meta { display: none; padding: 0.95rem 1rem; font-size: 0.8rem; }
+      .intro-meta.expanded { display: block; }
+      .mobile-sticky-nav { display: block; }
+      .workspace { grid-template-columns: 1fr; padding: 1.25rem 1.25rem 3.5rem; gap: 1rem; }
       .sidebar { display: none; }
-      .mobile-stepper { display: block; }
+      .block-header { padding-bottom: 1rem; margin-bottom: 1.35rem; }
+      .block-title { font-size: clamp(1.45rem, 5vw, 1.95rem); }
+      .block-desc { font-size: 0.82rem; }
     }
     @media (max-width: 640px) {
-      .topbar { position: static; }
-      .topbar-inner { flex-direction: column; align-items: stretch; gap: 0.7rem; padding: 0.85rem 1rem; }
-      .brand-lockup { flex-wrap: nowrap; gap: 0.6rem; }
+      .topbar-inner { flex-direction: column; align-items: stretch; gap: 0.65rem; padding: 0.75rem 1rem; }
       .logo-tld { font-size: 0.96rem; }
       .logo-sub { font-size: 0.9rem; }
       .logo-dot { margin: 0 5px; }
-      .partner-logo { height: 20px; }
-      .topbar-controls { width: 100%; justify-content: space-between; gap: 0.6rem; }
+      .partner-logo { height: 18px; width: 80px; }
+      .topbar-controls { width: 100%; justify-content: space-between; gap: 0.5rem; }
       .save-status { display: none; }
       .progress-chip { min-width: auto; font-size: 0.7rem; }
-      .mobile-stepper { top: 0; }
-      .q-card { padding: 1.25rem 1.1rem; }
+      .intro-inner { padding: 1rem 1rem 0.9rem; gap: 0.65rem; }
+      .workspace { padding: 1rem 0.9rem 2.75rem; }
+      .questions-list { gap: 1.05rem; }
+      .q-card { padding: 1.15rem 1rem; }
+      .q-prompt { font-size: 0.96rem; }
       .options-grid { grid-template-columns: 1fr; }
       .subgroups-grid { grid-template-columns: 1fr; }
       .two-col-fields { grid-template-columns: 1fr; }
       .sentence-grid { grid-template-columns: 1fr; }
-      .summary-stats { grid-template-columns: 1fr; }
+      .summary-stats { grid-template-columns: repeat(3, 1fr); }
+      .summary-stat { padding: 0.85rem 0.65rem; }
+      .summary-stat-val { font-size: 1.45rem; }
+      .summary-stat-val span { font-size: 0.8rem !important; }
+      .summary-stat-lbl { font-size: 0.58rem; letter-spacing: 0.08em; }
+      .summary-card { padding: 1.25rem 1rem; margin-bottom: 1rem; }
       .f-input, .f-textarea { font-size: 16px; }
-      .block-nav { flex-direction: column-reverse; align-items: stretch; }
+      .block-nav { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: stretch; }
+      .block-nav.single-next { grid-template-columns: 1fr; }
+      .block-nav .btn-primary, .block-nav .btn-secondary { padding: 0.85rem 0.95rem; min-height: 46px; font-size: 0.74rem; }
       .actions-row { flex-direction: column; align-items: stretch; }
-      .site-footer { padding: 1.75rem 1.25rem; }
+      .actions-row .btn-primary, .actions-row .btn-secondary { min-height: 46px; }
+      .site-footer { padding: 1.5rem 1rem; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 0.85rem; }
     }
   </style>
 </head>
@@ -1055,8 +1253,15 @@
       <div>
         <div class="eyebrow">Diagnóstico de marca · Módulo A</div>
         <h1 class="intro-title">Banco de preguntas<br>de <em>marca.</em></h1>
+        <button type="button" class="intro-mobile-toggle" id="introMobileToggle" aria-expanded="false" aria-controls="introMeta">
+          <span class="intro-mobile-toggle-left">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.06 4.18 4.61.67-3.34 3.25.79 4.59L8 11.72l-4.12 2.17.79-4.59L1.33 6.05l4.61-.67L8 1.2z"/></svg>
+            <span>Autoguardado · ★ Esenciales</span>
+          </span>
+          <span class="intro-mobile-toggle-right" id="introToggleLabel">Ver guía</span>
+        </button>
       </div>
-      <div class="intro-meta">
+      <div class="intro-meta" id="introMeta">
         <strong>Tómate tu tiempo.</strong> Tus respuestas nos permiten definir estrategia, tono, mensajes y dirección visual con claridad. Tu progreso se guarda automáticamente en este navegador para que puedas avanzar por bloques sin perder nada.
         <div class="intro-legend">
           <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.06 4.18 4.61.67-3.34 3.25.79 4.59L8 11.72l-4.12 2.17.79-4.59L1.33 6.05l4.61-.67L8 1.2z"/></svg>
@@ -1066,9 +1271,52 @@
     </div>
   </section>
 
-  <!-- Mobile Stepper -->
-  <div class="mobile-stepper">
-    <div class="mobile-pills" id="mobilePills"></div>
+  <!-- Mobile Sticky Bar -->
+  <div class="mobile-sticky-nav" id="mobileStickyNav">
+    <div class="mobile-sticky-inner">
+      <button type="button" class="mobile-nav-arrow" id="mobileBtnPrev" aria-label="Bloque anterior">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 3L5 7l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="mobile-block-trigger" id="mobileBlockTrigger" aria-haspopup="dialog" aria-controls="mobileDrawer">
+        <span class="mbt-text">
+          <span class="mbt-step" id="mbtStep">01/10</span>
+          <span class="mbt-name" id="mbtName">Datos básicos</span>
+        </span>
+        <span class="mbt-right">
+          <span id="mbtCount">0/3</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+      <button type="button" class="mobile-nav-arrow" id="mobileBtnNext" aria-label="Siguiente bloque">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="mobile-progress-track"><div class="mobile-progress-fill" id="mobileProgressFill"></div></div>
+  </div>
+
+  <!-- Mobile Blocks Drawer -->
+  <div class="drawer-backdrop" id="mobileDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-sheet">
+      <div class="drawer-head">
+        <div class="drawer-title" id="drawerTitle">Bloques del diagnóstico</div>
+        <button type="button" class="drawer-close" id="mobileDrawerClose" aria-label="Cerrar menú">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <ul class="nav-blocks" id="mobileNavBlocks"></ul>
+        <div class="drawer-actions">
+          <button type="button" class="btn-ghost-sm" id="btnPrintMobile">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 5V2h8v3M4 11H2V6h12v5h-2M4 9h8v5H4V9z"/></svg>
+            Guardar PDF
+          </button>
+          <button type="button" class="btn-ghost-sm" id="btnResetMobile">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2.5v2.6h2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Reiniciar
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Main Workspace -->
@@ -1102,7 +1350,7 @@
         </a>
         <span class="lockup-x" aria-hidden="true">×</span>
         <a href="https://www.instagram.com/true.exp/" target="_blank" rel="noopener" class="partner-link">
-          <img src="../img/true-exp-logo.svg" alt="True Exp" style="height:20px;width:auto;">
+          <img src="../img/true-exp-logo.svg" alt="True Exp" style="height:20px;width:89px;flex-shrink:0;display:block;">
         </a>
       </div>
       <span class="footer-note">Diagnóstico estratégico de marca · Sucre, Bolivia</span>
@@ -1844,6 +2092,11 @@
     }
   }
 
+  window.addEventListener('pagehide', () => { if (saveTimer) persistState(true); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && saveTimer) persistState(true);
+  });
+
   function getAnswer(qId) {
     if (!state.answers[qId]) state.answers[qId] = {};
     return state.answers[qId];
@@ -1970,6 +2223,8 @@
 
     document.getElementById('progressText').textContent = `${answeredCount} / ${total} · ${pct}%`;
     document.getElementById('progressFill').style.width = `${pct}%`;
+    const mobFill = document.getElementById('mobileProgressFill');
+    if (mobFill) mobFill.style.width = `${pct}%`;
 
     document.getElementById('btnModeAll').classList.toggle('active', state.mode === 'all');
     document.getElementById('btnModeEss').classList.toggle('active', state.mode === 'essential');
@@ -1978,10 +2233,10 @@
 
   function renderNavs() {
     const sidebarNav = document.getElementById('sidebarNav');
-    const mobilePills = document.getElementById('mobilePills');
+    const mobileNavBlocks = document.getElementById('mobileNavBlocks');
 
     sidebarNav.innerHTML = '';
-    mobilePills.innerHTML = '';
+    mobileNavBlocks.innerHTML = '';
 
     BLOCKS.forEach(block => {
       const visibleQs = getBlockVisibleQuestions(block);
@@ -2004,13 +2259,22 @@
       li.appendChild(btn);
       sidebarNav.appendChild(li);
 
-      // Mobile pill
-      const pill = document.createElement('button');
-      pill.type = 'button';
-      pill.className = `mobile-pill${isActive ? ' active' : ''}${isComplete ? ' complete' : ''}`;
-      pill.textContent = `${String(block.id).padStart(2, '0')} · ${block.shortTitle} (${doneCount}/${total})`;
-      pill.addEventListener('click', () => goToStep(block.id));
-      mobilePills.appendChild(pill);
+      // Drawer item (mobile/tablet)
+      const dLi = document.createElement('li');
+      const dBtn = document.createElement('button');
+      dBtn.type = 'button';
+      dBtn.className = `nav-block-btn drawer-block-btn${isActive ? ' active' : ''}`;
+      dBtn.innerHTML = `
+        <span class="nb-num">${String(block.id).padStart(2, '0')}</span>
+        <span class="nb-title">${escapeHtml(block.shortTitle)}</span>
+        <span class="nb-count${isComplete ? ' done' : ''}">${doneCount}/${total}</span>
+      `;
+      dBtn.addEventListener('click', () => {
+        closeMobileDrawer();
+        goToStep(block.id);
+      });
+      dLi.appendChild(dBtn);
+      mobileNavBlocks.appendChild(dLi);
     });
 
     // Summary nav entry (step 11)
@@ -2027,19 +2291,43 @@
     sumLi.appendChild(sumBtn);
     sidebarNav.appendChild(sumLi);
 
-    const sumPill = document.createElement('button');
-    sumPill.type = 'button';
-    sumPill.className = `mobile-pill${state.currentStep === 11 ? ' active' : ''}`;
-    sumPill.textContent = 'Resumen y envío';
-    sumPill.addEventListener('click', () => goToStep(11));
-    mobilePills.appendChild(sumPill);
+    const dSumLi = document.createElement('li');
+    const dSumBtn = document.createElement('button');
+    dSumBtn.type = 'button';
+    dSumBtn.className = `nav-block-btn drawer-block-btn${state.currentStep === 11 ? ' active' : ''}`;
+    dSumBtn.innerHTML = `
+      <span class="nb-num">11</span>
+      <span class="nb-title">Resumen y envío</span>
+      <span class="nb-count">Final</span>
+    `;
+    dSumBtn.addEventListener('click', () => {
+      closeMobileDrawer();
+      goToStep(11);
+    });
+    dSumLi.appendChild(dSumBtn);
+    mobileNavBlocks.appendChild(dSumLi);
 
-    // Keep active mobile pill centered horizontally without shifting vertical page scroll
-    const activePill = mobilePills.querySelector('.mobile-pill.active');
-    if (activePill) {
-      const targetLeft = activePill.offsetLeft - (mobilePills.clientWidth / 2) + (activePill.offsetWidth / 2);
-      mobilePills.scrollLeft = Math.max(0, targetLeft);
+    // Update compact mobile sticky trigger + prev/next buttons
+    const mbtStep = document.getElementById('mbtStep');
+    const mbtName = document.getElementById('mbtName');
+    const mbtCount = document.getElementById('mbtCount');
+    const mobPrev = document.getElementById('mobileBtnPrev');
+    const mobNext = document.getElementById('mobileBtnNext');
+
+    if (state.currentStep === 11) {
+      mbtStep.textContent = 'FINAL';
+      mbtName.textContent = 'Resumen y envío';
+      mbtCount.textContent = '11/11';
+    } else {
+      const curBlock = BLOCKS.find(b => b.id === state.currentStep) || BLOCKS[0];
+      const vis = getBlockVisibleQuestions(curBlock);
+      const done = vis.filter(isQuestionAnswered).length;
+      mbtStep.textContent = `${String(curBlock.id).padStart(2, '0')}/10`;
+      mbtName.textContent = curBlock.shortTitle;
+      mbtCount.textContent = `${done}/${vis.length}`;
     }
+    mobPrev.disabled = state.currentStep <= 1;
+    mobNext.disabled = state.currentStep >= 11;
   }
 
   function createPill(label, type, name, isSelected) {
@@ -2598,7 +2886,7 @@
         <div class="print-brands">
           <span class="logo-tld">TLD</span><span class="logo-dot"></span><span class="logo-sub">Studio</span>
           <span class="lockup-x">×</span>
-          <img src="../img/true-exp-logo.svg" alt="True Exp" style="height:20px;width:auto;">
+          <img src="../img/true-exp-logo.svg" alt="True Exp" style="height:20px;width:89px;flex-shrink:0;display:block;">
         </div>
         <div class="print-meta">
           <strong>Módulo A · Diagnóstico de Marca</strong><br>
@@ -2647,9 +2935,14 @@
 
       ${missingEssentials.length > 0 ? `
         <div class="summary-card">
-          <h3>Preguntas esenciales pendientes (${missingEssentials.length})</h3>
-          <p>Puedes enviar el diagnóstico tal como está o completar primero las preguntas marcadas con estrella haciendo clic en cualquiera:</p>
-          <div class="missing-list" id="missingList"></div>
+          <div class="missing-header">
+            <h3>Preguntas esenciales pendientes (${missingEssentials.length})</h3>
+            <button type="button" class="missing-toggle-btn" id="btnToggleMissing">Ver pendientes</button>
+          </div>
+          <div class="missing-body" id="missingBody">
+            <p style="margin-top:0.55rem">Puedes enviar el diagnóstico tal como está o completar primero las preguntas marcadas con estrella tocando cualquiera:</p>
+            <div class="missing-list" id="missingList"></div>
+          </div>
         </div>
       ` : `
         <div class="summary-card" style="border-left: 3px solid var(--amber);">
@@ -2692,20 +2985,34 @@
         <div class="feedback-banner" id="submitFeedback"></div>
       </div>
 
-      <div class="block-nav">
+      <div class="block-nav single-next">
         <button type="button" class="btn-secondary" id="btnBackTo10">${ARROW_L} Volver al Bloque 10</button>
-        <span></span>
       </div>
     `;
 
-    // Bind missing jump chips
+    // Bind missing jump chips + mobile-collapsed toggle
     const missingList = document.getElementById('missingList');
+    const missingBody = document.getElementById('missingBody');
+    const btnToggleMissing = document.getElementById('btnToggleMissing');
+    if (missingBody && btnToggleMissing) {
+      const isNarrow = window.matchMedia('(max-width: 768px)').matches;
+      if (isNarrow) {
+        missingBody.classList.add('collapsed');
+        btnToggleMissing.textContent = 'Ver pendientes';
+      } else {
+        btnToggleMissing.textContent = 'Ocultar';
+      }
+      btnToggleMissing.addEventListener('click', () => {
+        const collapsed = missingBody.classList.toggle('collapsed');
+        btnToggleMissing.textContent = collapsed ? 'Ver pendientes' : 'Ocultar';
+      });
+    }
     if (missingList) {
       missingEssentials.forEach(q => {
         const chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'missing-chip';
-        chip.textContent = `${q.id} ★ · ${q.prompt.slice(0, 38)}${q.prompt.length > 38 ? '…' : ''}`;
+        chip.textContent = `${q.id} ★ · ${q.prompt.slice(0, 34)}${q.prompt.length > 34 ? '…' : ''}`;
         chip.addEventListener('click', () => {
           goToStep(q.blockId, q.id);
         });
@@ -2876,17 +3183,15 @@
 
     // Bottom navigation
     const nav = document.createElement('div');
-    nav.className = 'block-nav';
+    nav.className = block.id > 1 ? 'block-nav' : 'block-nav single-next';
 
     if (block.id > 1) {
       const prev = document.createElement('button');
       prev.type = 'button';
       prev.className = 'btn-secondary';
-      prev.innerHTML = `${ARROW_L} Bloque ${block.id - 1}`;
+      prev.innerHTML = `${ARROW_L} Anterior`;
       prev.addEventListener('click', () => goToStep(block.id - 1));
       nav.appendChild(prev);
-    } else {
-      nav.appendChild(document.createElement('span'));
     }
 
     const next = document.createElement('button');
@@ -2927,10 +3232,61 @@
     if (!focusQid) {
       const panelTop = document.querySelector('.workspace');
       if (panelTop) {
-        const y = Math.max(0, panelTop.getBoundingClientRect().top + window.scrollY - 90);
+        const isMobileNav = window.matchMedia('(max-width: 980px)').matches;
+        const offset = isMobileNav ? 58 : 90;
+        const y = Math.max(0, panelTop.getBoundingClientRect().top + window.scrollY - offset);
         window.scrollTo({ top: y, behavior: 'smooth' });
       }
     }
+  }
+
+  // Mobile drawer & sticky controls
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  function openMobileDrawer() {
+    mobileDrawer.hidden = false;
+    requestAnimationFrame(() => mobileDrawer.classList.add('open'));
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileDrawer() {
+    mobileDrawer.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => {
+      if (!mobileDrawer.classList.contains('open')) mobileDrawer.hidden = true;
+    }, 220);
+  }
+
+  document.getElementById('mobileBlockTrigger').addEventListener('click', openMobileDrawer);
+  document.getElementById('mobileDrawerClose').addEventListener('click', closeMobileDrawer);
+  mobileDrawer.addEventListener('click', (e) => {
+    if (e.target === mobileDrawer) closeMobileDrawer();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) closeMobileDrawer();
+  });
+
+  document.getElementById('mobileBtnPrev').addEventListener('click', () => {
+    if (state.currentStep > 1) goToStep(state.currentStep - 1);
+  });
+  document.getElementById('mobileBtnNext').addEventListener('click', () => {
+    if (state.currentStep < 11) goToStep(state.currentStep + 1);
+  });
+
+  const introToggle = document.getElementById('introMobileToggle');
+  const introMeta = document.getElementById('introMeta');
+  const introToggleLabel = document.getElementById('introToggleLabel');
+  introToggle.addEventListener('click', () => {
+    const expanded = introMeta.classList.toggle('expanded');
+    introToggle.setAttribute('aria-expanded', String(expanded));
+    introToggleLabel.textContent = expanded ? 'Ocultar' : 'Ver guía';
+  });
+
+  function resetDraft() {
+    if (!confirm('¿Seguro que quieres borrar todas las respuestas guardadas en este navegador y empezar de cero?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    state = defaultState();
+    updateProgressUI();
+    renderNavs();
+    renderCurrentPanel();
   }
 
   // Global controls
@@ -2953,14 +3309,15 @@
   });
 
   document.getElementById('btnPrintSidebar').addEventListener('click', handlePrintPDF);
+  document.getElementById('btnPrintMobile').addEventListener('click', () => {
+    closeMobileDrawer();
+    handlePrintPDF();
+  });
 
-  document.getElementById('btnResetDraft').addEventListener('click', () => {
-    if (!confirm('¿Seguro que quieres borrar todas las respuestas guardadas en este navegador y empezar de cero?')) return;
-    localStorage.removeItem(STORAGE_KEY);
-    state = defaultState();
-    updateProgressUI();
-    renderNavs();
-    renderCurrentPanel();
+  document.getElementById('btnResetDraft').addEventListener('click', resetDraft);
+  document.getElementById('btnResetMobile').addEventListener('click', () => {
+    closeMobileDrawer();
+    resetDraft();
   });
 
   // Expose helper for diagnostics/print hook if needed
