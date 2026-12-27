@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="5" fill="#0C0C0B"/>
-  <text x="4" y="22" font-family="'Arial Black', sans-serif" font-weight="900" font-size="16" fill="#FAFAF8" letter-spacing="-0.5">TL</text>
-  <circle cx="27" cy="23" r="4" fill="#C8893A"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="TLD. Studio"><rect width="1000" height="1000" rx="180" fill="#0C0C0B"/><g transform="translate(70.0 352.5) scale(2.9352)"><path fill="#FAFAF8" fill-rule="evenodd" d="M0 0h78v24h-26v76h-26v-76h-26zM90 0h26v76h36v24h-62zM164 0h46a50 50 0 0 1 0 100h-46zM190 24v52h20a26 26 0 0 0 0-52z"/><circle cx="278" cy="82.5" r="18" fill="#C8893A"/></g></svg>
